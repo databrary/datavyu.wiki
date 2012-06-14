@@ -16,7 +16,7 @@ First you will need to use github to '[fork](http://help.github.com/fork-a-repo/
 # Implementing improvements
 The hard part: Fix the bug or implement the new feature! Write code in a style that is consistent with the rest of OpenSHAPA and don't be afraid to ask questions if you get stuck. Others will be able to help you out and provide tips on the path forward. You should commit fixes and changes to your copy of the OpenSHAPA source code using the following format
 
- git commit –a –m “[#<bug id>] - meaningful log message of change”
+ git commit –a –m “[#\<bug id\>] - meaningful log message of change”
 
  git push
 
