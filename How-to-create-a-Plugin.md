@@ -1,0 +1,1 @@
+[How to create an OpenSHAPA plugin](https://github.com/OpenSHAPA/openshapa-plugin-dev-guide/wiki)
