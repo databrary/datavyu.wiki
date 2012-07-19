@@ -24,3 +24,4 @@ comments = createVariable("comments")
 # Write it back to the OpenSHAPA DB
 setVariable(trial)
 setVariable(comments)
+```
