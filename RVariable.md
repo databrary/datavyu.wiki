@@ -19,6 +19,7 @@ end
 
 will print out the ordinal of each cell. Not super exciting, but it shows how easy it is to loop over each cell.
 
+## Properties
 The RVariable class stores several properties that the user can access.
 
 ### cells
