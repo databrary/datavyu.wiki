@@ -7,6 +7,8 @@ The database is broken into three different conceptual pieces: Variables, Cells,
 
 ***
 ## Ruby Scripting Table of Contents
+* ### [Getting started with Ruby (Basic tutorial)](http://www.ruby-lang.org/en/documentation/quickstart/)
+* ### [[Quick examples]]
 * ### Classes (What stores the database in Ruby)
     * [[RVariable]] (Ruby representation of OpenSHAPA Variables)
         * [[change_arg_name]] _Change the name of the argument in the variable_
