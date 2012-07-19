@@ -6,6 +6,7 @@ The OpenSHAPA scripting API provides a scriptable interface to OpenSHAPA's datab
 The database is broken into three different conceptual pieces: Variables, Cells, and Arguments. Variables represent each column in the OpenSHAPA spreadsheet, Cells represent the cells within each column, and Arguments represent the values each cell contains (including the standard values of onset, offset, and ordinal).
 
 ***
+
 ## Ruby Scripting Table of Contents
 * ### [Getting started with Ruby (Basic tutorial)](http://www.ruby-lang.org/en/documentation/quickstart/)
 * ### [[Quick examples]]
