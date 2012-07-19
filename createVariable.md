@@ -7,7 +7,7 @@ To create a new variable to use in OpenSHAPA. NOTE: This function simple creates
 The name of the new variable
 
 ### Arguments* (optional)
-A list of arguments to add to the column upon creation. Note: onset, offset, and ordinal are mandatory arguments and will always be added. If this is left blank, a single argument called "var" will be added.
+A list of arguments to add to the column upon creation. Note: onset, offset, and ordinal are mandatory arguments and will always be added. If this is left blank, a single argument called "var" will be added. You can add as many arguments as you'd like here. See below for syntax.
 
 ## Examples
 
