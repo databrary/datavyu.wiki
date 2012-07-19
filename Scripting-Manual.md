@@ -1,8 +1,14 @@
 # OpenSHAPA API v1.0
 
+## Introduction
+The OpenSHAPA scripting API provides a scriptable interface to OpenSHAPA's database, allowing you to manipulate your data, print in any format you'd like, or check your data for errors. Described in this guide are the classes and methods available to you, along with examples. A script repository is posted at XXX, where many example scripts can be found.
+
+The database is broken into three different conceptual pieces: Variables, Cells, and Arguments. Variables represent each column in the OpenSHAPA spreadsheet, Cells represent the cells within each column, and Arguments represent the values each cell contains (including the standard values of onset, offset, and ordinal).
+
+***
+
 ## Table of Contents
-* Introduction
-* Classes (What stores the database in Ruby)
+* ### Classes (What stores the database in Ruby)
     * RVariable (Ruby representation of OpenSHAPA Variables)
         * change\_arg\_name _Change the name of the argument in the variable_
         * add\_arg _Add a new argument to a matrix variable_
@@ -11,7 +17,7 @@
         * change\_arg _Change the value of a cell's argument_
         * print\_all _Return a string representing all of the cells' arguments_
 
-* Methods (Functions that help you do what you want to do)
+* ### Methods (Functions that help you do what you want to do)
     * getVariable _Retrieve a variable from the database_
     * setVariable _Write a variable back to the database_
     * createVariable _Create a new variable_
@@ -28,7 +34,3 @@
 
 
 ***
-
-The OpenSHAPA scripting API provides a scriptable interface to OpenSHAPA's database, allowing you to manipulate your data, print in any format you'd like, or check your data for errors. Described in this guide are the classes and methods available to you, along with examples. A script repository is posted at XXX, where many example scripts can be found.
-
-The database is broken into three different conceptual pieces: Variables, Cells, and Arguments. Variables represent each column in the OpenSHAPA spreadsheet, Cells represent the cells within each column, and Arguments represent the values each cell contains (including the standard values of onset, offset, and ordinal).
