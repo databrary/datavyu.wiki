@@ -2,7 +2,7 @@
 
 ## Table of Contents
 * Introduction
-* Classes
+* Classes (What stores the database in Ruby)
     * RVariable (Ruby representation of OpenSHAPA Variables)
         * change\_arg\_name _Change the name of the argument in the variable_
         * add\_arg _Add a new argument to a matrix variable_
@@ -11,7 +11,7 @@
         * change\_arg _Change the value of a cell's argument_
         * print\_all _Return a string representing all of the cells' arguments_
 
-* Methods
+* Methods (Functions that help you do what you want to do)
     * getVariable _Retrieve a variable from the database_
     * setVariable _Write a variable back to the database_
     * createVariable _Create a new variable_
