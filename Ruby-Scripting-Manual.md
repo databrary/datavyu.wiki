@@ -1,7 +1,7 @@
 # OpenSHAPA Ruby API v1.0
 
 ## Introduction
-The OpenSHAPA scripting API provides a scriptable interface to OpenSHAPA's database, allowing you to manipulate your data, print in any format you'd like, or check your data for errors. Described in this guide are the classes and methods available to you, along with examples. A script repository is posted at XXX, where many example scripts can be found.
+The OpenSHAPA scripting API provides a scriptable interface to OpenSHAPA's database, allowing you to manipulate your data, print in any format you'd like, or check your data for errors. Described in this guide are the classes and methods available to you, along with examples. A [script repository](https://github.com/OpenSHAPA/OpenSHAPA-Example-Scripts) is available where many example scripts can be found.
 
 The database is broken into three different conceptual pieces: Variables, Cells, and Arguments. Variables represent each column in the OpenSHAPA spreadsheet, Cells represent the cells within each column, and Arguments represent the values each cell contains (including the standard values of onset, offset, and ordinal).
 
@@ -11,6 +11,8 @@ The database is broken into three different conceptual pieces: Variables, Cells,
 * ### [Getting started with Ruby (Basic tutorial)](http://www.ruby-lang.org/en/documentation/quickstart/)
 
 * ### [[Quick examples]]
+
+* ### [Script Repository](https://github.com/OpenSHAPA/OpenSHAPA-Example-Scripts)
 
 * ### Classes (What stores the database in Ruby)
     * [[RVariable]] (Ruby representation of OpenSHAPA Variables)
