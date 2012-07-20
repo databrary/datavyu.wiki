@@ -13,3 +13,5 @@ Select the manual that you would like below to get started!
 ## [[Ruby Scripting Manual]]
 
 ## [[R Scripting Manual]]
+
+## [Script Repository](https://github.com/OpenSHAPA/OpenSHAPA-Example-Scripts)
