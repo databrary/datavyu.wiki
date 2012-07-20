@@ -1,5 +1,6 @@
+* [[Installation Guide]]
 * [[User Guide]]
-* [[Developer Guide]]
+* [[Developer FAQ]]
 * [[Scripting Manual]]
     * [[Ruby Scripting Manual]]
     * [[R Scripting Manual]]
