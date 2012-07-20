@@ -25,8 +25,8 @@ The syntax for this is slightly confusing. See example below for a concrete exam
 The idea is to first pass a string that is the name of an argument. For example,
 if we had an argument called "reachhand" that had valid codes of "l", "r", "b", or "n"
 (representing left, right, both hands, and no reach, respectively), we would pass two
-arguments like this: "reachhand", \["l", "r", "b", "n"\]. Note that the second parameter
-is inside of square brackets \[\], this denotes a Ruby Array.
+arguments like this: "reachhand", ["l", "r", "b", "n"]. Note that the second parameter
+is inside of square brackets [], this denotes a Ruby Array.
 
 See below for examples.
 
