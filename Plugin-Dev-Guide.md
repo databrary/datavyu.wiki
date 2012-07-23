@@ -1,66 +1,51 @@
-# Chapters
-
-1. What is OpenSHAPA?
-2. What is an OpenSHAPA plugin?
-3. Making a Heart Rate plugin
-4. Setting up your development environment
-5. Creating the plugin project
-6. Creating a minimal plugin
-7. Reading from the data feed
-8. Seeking through the data feed
-9. Visualizing the data feed
-10. Building our plugin clock
-11. Storing and loading DataViewer settings
-12. Signalling change
-13. Custom header actions
-14. Reading from the datastore
-15. Custom track view
-16. Releasing resources
-17. Distributing the plugin as a JAR
-
-## What is OpenSHAPA?
-
-[[OpenSHAPA|http://www.openshapa.org]] is an open-source research tool for exploratory data analysis. Researchers use this tool to view and analyze data sets (such as videos of a work environment or human limb movement) and create observations (what happened at a point in time) in an integrated environment. In addition to this, researchers can also write Ruby scripts to interface and interact with OpenSHAPA. One use case of this would be to perform statistical analysis of observations.
-
 ## What is an OpenSHAPA plugin?
 
 OpenSHAPA plugins are extensions used to implement visualizations of datasets with temporal qualities (i.e. your dataset has a time domain). OpenSHAPA ships with two such plugins: a video and audio plugin. The video plugin implements video playback through Quicktime while the audio plugin implements audio plugin through GStreamer.
 
-The goal of the plugin system is to allow developers to create their own extensions for visualizing custom datasets. One real example of a custom non-trivial plugin is an [[Air Traffic Control plugin|http://www.youtube.com/watch?v=5mcFQDmMsd4]].
+The goal of the plugin system is to allow developers to create their own extensions for visualizing custom datasets. One real example of a custom non-trivial plugin is an [Air Traffic Control plugin](http://www.youtube.com/watch?v=5mcFQDmMsd4).
+
 
 ## Making a Heart Rate plugin
 
 In this guide, I am going to walk you through creating a heart rate plugin. The heart rate plugin will read from a CSV file containing the patient's name, patient's heart rate, and timestamp (in seconds) associated with each heart rate. The CSV file will look something like this:
 
-```c
-<patient name>
-<timestamp 1>,<heart rate 1>
-<timestamp 2>,<heart rate 2>
-<timestamp 3>,<heart rate 3>
-...
-<timestamp n>,<heart rate n>
-```
+	c
+	<patient name>
+	<timestamp 1>,<heart rate 1>
+	<timestamp 2>,<heart rate 2>
+	<timestamp 3>,<heart rate 3>
+	...
+	<timestamp n>,<heart rate n>
 
-[[Here's the CSV file we will be using.|https://github.com/dteoh/openshapa-plugin-dev-guide/blob/master/data/hrdata.csv]] We get a data point every second, for two hours. The data has been generated using Matlab.
+
+[Here's the CSV file we will be using.](https://github.com/dteoh/openshapa-plugin-dev-guide/blob/master/data/hrdata.csv) We get a data point every second, for two hours. The data has been generated using Matlab.
+
 
 ## Setting up your development environment
 
 The absolute minimum requirements for developing a plugin are:
 
-* [[JDK 6|http://www.oracle.com/technetwork/java/javase/downloads/index.html]]
-* [[Git|http://git-scm.com/]]: install a client of your choice, we need this so that we can get a copy of all relevant code
-* [[Maven|http://maven.apache.org/]]: for building OpenSHAPA
+* [JDK 6](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
+* [Git](http://git-scm.com/): install a client of your choice, we need this so that we can get a copy of all relevant code
+* [Maven](http://maven.apache.org/): for building OpenSHAPA
 
-I will assume that, like most Java developers, you are going to be using Eclipse. I would recommend installing the [[Sonatype Maven plugin|http://m2eclipse.sonatype.org/installing-m2eclipse.html]].
+I will assume that, like most Java developers, you are going to be using Eclipse. I would recommend installing the [Sonatype Maven plugin](http://m2eclipse.sonatype.org/installing-m2eclipse.html).
 
 Once you have the tools installed, here is how you get your environment development environment up and running.
 
-1. First, clone the OpenSHAPA source tree. *TBA*
-2. In Eclipse, import the OpenSHAPA source tree through File -> Import -> Maven -> Existing Maven Projects. Select the OpenSHAPA source tree folder and click finish. Wait a few moments as Maven sets up your project and downloads all dependencies. When done, your Eclipse project should look something like [[this|http://dteoh.github.com/openshapa-plugin-dev-guide/imgs/os-package.png]]. Verify that all is well by running the program (`org.openshapa.OpenSHAPA` is the main entry point).
-3. Next, we would want to clone the OpenSHAPA plugin library source tree. *TBA*
+1. First, clone the OpenSHAPA source tree.
+	
+		git clone https://github.com/OpenSHAPA/openshapa.git
+	
+2. In Eclipse, import the OpenSHAPA source tree through File -> Import -> Maven -> Existing Maven Projects. Select the OpenSHAPA source tree folder and click finish. Wait a few moments as Maven sets up your project and downloads all dependencies. When done, your Eclipse project should look something like [this](http://dteoh.github.com/openshapa-plugin-dev-guide/imgs/os-package.png). Verify that all is well by running the program (`org.openshapa.OpenSHAPA` is the main entry point).
+3. Next, we would want to clone the OpenSHAPA plugin library source tree.
+
+		git clone https://github.com/OpenSHAPA/openshapa-lib.git
+
 4. Import the plugin library source into Eclipse like you did for the OpenSHAPA source tree.
 
 That's it, the development environment is up and running.
+
 
 ## Creating the plugin project
 
@@ -70,56 +55,56 @@ We are now going to create an Eclipse project for our plugin.
     * Create a simple project, using the default workspace location or the location of your choice is ok. Next page.
     * Group ID can be anything (I used `com.dteoh`). Artifact ID fill in `heartrate`. Version `0.1`. Leave everything else and press Finish.
 2. At this point, you would have a new Eclipse project named `heartrate`. Because this is a Maven project, it would have created a bunch of predefined source locations for you. All our code would go into the `src/main/java` source folder. `pom.xml` in the project root folder is the Maven script for our project.
-3. Edit `pom.xml`. Update it to the following.
+3. Edit `pom.xml`. Update it to the following.	
+	
+		<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+		
+		<modelVersion>4.0.0</modelVersion>
+		<groupId>com.dteoh</groupId>
+		<artifactId>heartrate</artifactId>
+		<version>0.1</version>
 
-```xml
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-	<modelVersion>4.0.0</modelVersion>
-	<groupId>com.dteoh</groupId>
-	<artifactId>heartrate</artifactId>
-	<version>0.1</version>
+		<repositories>
+			<repository>
+				<id>openshapa</id>
+				<url>http://openshapa.org/maven2</url>
+				<layout>default</layout>
+			</repository>
 
-	<repositories>
-		<repository>
-			<id>openshapa</id>
-			<url>http://openshapa.org/maven2</url>
-			<layout>default</layout>
-		</repository>
+			<repository>
+				<id>maven</id>
+				<url>http://repo1.maven.org/maven2</url>
+				<layout>default</layout>
+			</repository>
+		</repositories>
+	
+		<build>
+			<plugins>
+				<plugin>
+					<artifactId>maven-compiler-plugin</artifactId>
+					<version>2.0.2</version>
+					<configuration>
+						<source>1.6</source>
+						<target>1.6</target>
+					</configuration>
+				</plugin>
+			</plugins>
+		</build>
 
-		<repository>
-			<id>maven</id>
-			<url>http://repo1.maven.org/maven2</url>
-			<layout>default</layout>
-		</repository>
-	</repositories>
+		<dependencies>
+			<dependency>
+				<groupId>org.openshapa</groupId>
+				<artifactId>openshapa-lib</artifactId>
+				<version>0.0.58</version>
+			</dependency>
+		</dependencies>
+	</project>
 
-	<build>
-		<plugins>
-			<plugin>
-				<artifactId>maven-compiler-plugin</artifactId>
-				<version>2.0.2</version>
-				<configuration>
-					<source>1.6</source>
-					<target>1.6</target>
-				</configuration>
-			</plugin>
-		</plugins>
-	</build>
-
-	<dependencies>
-		<dependency>
-			<groupId>org.openshapa</groupId>
-			<artifactId>openshapa-lib</artifactId>
-			<version>0.0.58</version>
-		</dependency>
-	</dependencies>
-</project>
-```
-* What we have done is set up our Maven script to compile our code to be Java 1.6 compliant. We have also included a dependency on OpenSHAPA's plugin library.
-4. In Eclipse, check the project properties (right click on the project -> Properties). Under Java Build Path make sure that we have JDK 1.6 being used as a library. Under Java Compiler, do not enable project specific settings. Apply and OK.
+4. What we have done is set up our Maven script to compile our code to be Java 1.6 compliant. We have also included a dependency on OpenSHAPA's plugin library.
+5. In Eclipse, check the project properties (right click on the project -> Properties). Under Java Build Path make sure that we have JDK 1.6 being used as a library. Under Java Compiler, do not enable project specific settings. Apply and OK.
 
 We now have a base project for developing your plugin. The progress so far is tagged "base-project" in this guide's code repository.
+
 
 ## Creating a minimal plugin
 
@@ -128,6 +113,7 @@ We have created our base project, it is now time to create a "minimal" plugin. W
 In our `heartrate` project, create a top level package for our code to live in. This is usually whatever you have in the Maven group ID and artifact ID. I named my group ID `com.dteoh` and artifact ID `heartrate` so I am going to name my package `com.dteoh.heartrate`. OpenSHAPA doesn't actually care what you name your plugin or plugin packages, but it would be wise to choose something that doesn't conflict with the existing namespace used by OpenSHAPA or any of its dependent libraries.
 
 Now that we have our top level package, let's start by implementing the `org.openshapa.plugins.Plugin` interface. Create a class `HeartRatePlugin` which implements the `Plugin` interface. We now have a bunch of interface methods to implement; most are fairly straight-forward to implement. From a design patterns perspective, `Plugin` is similar to the factory pattern. The main goal of `Plugin` is to create `DataViewer` instances.
+
 
 ### getClassifier
 
@@ -140,6 +126,7 @@ Now that we have our top level package, let's start by implementing the `org.ope
 ```
 
 If you don't know what classification to use for your plugin, don't worry about it. The safest approach is to just use the top-level package name you have chosen.
+
 
 ### getFilters
 
@@ -176,7 +163,8 @@ Since our heart rate plugin is only going to open CSV files, we only need one `F
         return FILTERS;
     }
 ```
-`SuffixFileFilter` is from the [[Apache Commons IO library|http://commons.apache.org/io/]].
+`SuffixFileFilter` is from the [Apache Commons IO library](http://commons.apache.org/io/).
+
 
 ### getPluginName
 
@@ -187,6 +175,7 @@ Since our heart rate plugin is only going to open CSV files, we only need one `F
         return "Heart Rate Plugin";
     }
 ```
+
 
 ### getTypeIcon
 
@@ -200,6 +189,7 @@ Since our heart rate plugin is only going to open CSV files, we only need one `F
 
 There are two more interface methods to implement, `getNewDataViewer` and `getViewerClass`, but we can't proceed until we implement another plugin interface. Create a class which implements the `org.openshapa.plugins.DataViewer` interface. I named mine `HRDataViewer` and placed it in the same package as our plugin class. We will stub this class out later.
 
+
 ### getNewDataViewer
 
 `getNewDataViewer` is what the plugin system invokes to create `DataViewer`s; this is what visualizes the dataset on screen.
@@ -211,6 +201,7 @@ We haven't stubbed out our data viewer just yet so we are ignoring the `parent` 
         return new HRDataViewer();
     }
 ```
+
 
 ### getViewerClass
 
@@ -259,7 +250,8 @@ Finish the `getNewDataViewer` method in `HeartRatePlugin`:
 
 Our constructor sets up an empty `JDialog`. Since Swing objects need to be "used" from the AWT Event Dispatch Thread (EDT), we've got those `if` statements for putting the creation in the right thread,
 
-At the time of writing, OpenSHAPA runs everything in the EDT. As explained in the [[Java  tutorials|http://download.oracle.com/javase/tutorial/uiswing/concurrency/index.html]], this really isn't a good idea because we can end up blocking the user interface. This is bad because the unresponsiveness of the program will cause the user to think that the program has crashed. The `if` statement in our constructor is just there when (if) we patch this design problem so that plugins get created outside the EDT.
+At the time of writing, OpenSHAPA runs everything in the EDT. As explained in the [Java  tutorials] (http://download.oracle.com/javase/tutorial/uiswing/concurrency/index.html), this really isn't a good idea because we can end up blocking the user interface. This is bad because the unresponsiveness of the program will cause the user to think that the program has crashed. The `if` statement in our constructor is just there when (if) we patch this design problem so that plugins get created outside the EDT.
+
 
 ### getParentJDialog
 
@@ -271,6 +263,7 @@ At the time of writing, OpenSHAPA runs everything in the EDT. As explained in th
     }
 ```
 
+
 ### getFrameRate
 
 `getFrameRate` returns the frame rate of your visualizer. The unit is in frames per second. We will just stub this out for now to be 1 frame per second because our data file only has an update once every second.
@@ -281,6 +274,7 @@ At the time of writing, OpenSHAPA runs everything in the EDT. As explained in th
     }
 ```
 
+
 ### getDuration
 
 `getDuration` returns the length (time-based) of the dataset being visualized in milliseconds. We will just stub this out for now to be 1 minute.
@@ -290,6 +284,7 @@ At the time of writing, OpenSHAPA runs everything in the EDT. As explained in th
         return TimeUnit.MILLISECONDS.convert(1, TimeUnit.MINUTES);
     }
 ```
+
 
 ### setIdentifier
 
@@ -304,6 +299,7 @@ At the time of writing, OpenSHAPA runs everything in the EDT. As explained in th
     }
 ```
 
+
 ### getIdentifier
 
 `getIdentifier` just needs to return the identifier given to your data viewer.
@@ -313,6 +309,7 @@ At the time of writing, OpenSHAPA runs everything in the EDT. As explained in th
         return id;
     }
 ```
+
 
 ### setOffset
 
@@ -328,6 +325,7 @@ offsets in playback, OpenSHAPA handles this for you. The only thing you need to 
     }
 ```
 
+
 ### getOffset
 
 `getOffset` is used by OpenSHAPA to retrieve any playback offsets, just return the value given to your data viewer.
@@ -337,6 +335,7 @@ offsets in playback, OpenSHAPA handles this for you. The only thing you need to 
         return offset;
     }
 ```
+
 
 ### getTrackPainter
 
@@ -349,6 +348,7 @@ If you don't want to implement anything custom, just return a new `DefaultTrackP
         return new DefaultTrackPainter();
     }
 ```
+
 
 ### setDataViewerVisible
 
@@ -377,13 +377,15 @@ Edit `pom.xml` in the OpenSHAPA main source tree. In the `<dependencies>` sectio
 
 You can of course find out what your plugin's dependency metadata is from the start of `pom.xml`. 
 
-From Eclipse, just do a clean and build of OpenSHAPA, then start OpenSHAPA up. Bring up the data controller and press add data. If we have done things right, we should see our heart rate plugin in the plugins drop down menu like [[this|http://dteoh.github.com/openshapa-plugin-dev-guide/imgs/add-data.png]]. We should also see our file filter like this [[this|http://dteoh.github.com/openshapa-plugin-dev-guide/imgs/file-type.png]]. Let's just open any CSV file; we should get something like [[this|http://dteoh.github.com/openshapa-plugin-dev-guide/imgs/iter1.png]].
+From Eclipse, just do a clean and build of OpenSHAPA, then start OpenSHAPA up. Bring up the data controller and press add data. If we have done things right, we should see our heart rate plugin in the plugins drop down menu like [this](http://dteoh.github.com/openshapa-plugin-dev-guide/imgs/add-data.png). We should also see our file filter like this [this](http://dteoh.github.com/openshapa-plugin-dev-guide/imgs/file-type.png). Let's just open any CSV file; we should get something like [this](http://dteoh.github.com/openshapa-plugin-dev-guide/imgs/iter1.png).
 
 Mission accomplished! We have a bare minimal plugin loaded by OpenSHAPA. It doesn't do anything useful yet but we are now past the initial hurdle of plugin development. The code for this chapter is tagged "minimal-plugin".
+
 
 ## Reading from the data feed
 
 So far, we have some code that OpenSHAPA recognizes as a plugin. We have only implemented the bare minimum and it doesn't do anything yet. This chapter will focus on implementing reading from the data feed given to `HRDataViewer`.
+
 
 ### Model our input data
 
@@ -472,6 +474,7 @@ public class HRModel {
 
 The model class for now has a constructor where you pass in a CSV data file. It will parse the file and populate our instance variables. Our timestamps from the file are stored in seconds; OpenSHAPA currently measures time in milliseconds so it is easier for us to convert all our timestamps to milliseconds.
 
+
 ### setDataFeed
 
 In `HRDataViewer` let's flesh out the method that reads our input data feed. We will just set up some instance variables storing our data feed and heart rate model. We will also update the data viewer dialog's window title.
@@ -497,6 +500,7 @@ In `HRDataViewer` let's flesh out the method that reads our input data feed. We 
 
 The only thing that is missing from this method is error handling. At the time of writing, there is no way to signal to OpenSHAPA that the input file is malformed; it is assumed that the data files that we get are all error free. Our heart rate model constructor handles errors by silently discarding erroneous lines.
 
+
 ### getDataFeed
 
 For this method, just return the data file that the data viewer is currently visualizing.
@@ -506,6 +510,7 @@ For this method, just return the data file that the data viewer is currently vis
         return data;
     }
 ```
+
 
 ### getDuration - Revisit
 
@@ -540,6 +545,7 @@ Back at `HRDataViewer`:
 The duration is measured in milliseconds.
 
 We are done with this chapter. If you run the plugin in OpenSHAPA and open up the sample data file, you should see that our track is now two hours long. Our progress for this chapter is tagged "plugin-datafeed" in the code repository.
+
 
 ## Seeking through the data feed
 
@@ -604,6 +610,7 @@ Finally, we will implement seeking through our data structures based on a millis
     }
 ```
 
+
 ### getCurrentTime
 
 In `HRDataViewer`, we can implement more interface methods. We can retrieve the current time from our model:
@@ -618,6 +625,7 @@ In `HRDataViewer`, we can implement more interface methods. We can retrieve the 
         return model.getCurrentTimestamp();
     }
 ```
+
 
 ### seekTo
 
@@ -634,6 +642,7 @@ We can also implement seeking:
 
 We are done with seeking through our data feed for now. The progress so far is tagged as "plugin-seeking" in the code repository.
 
+
 ## Visualizing the data feed
 
 Now that we have some way of accessing the data from our model, we can start building a (very simple) visualizer for the data. How you choose to visualize your data is up to you. For our plugin, we are going to keep it simple and stick with labels in a dialog box. Our visualizer should display the patient's name and current heart rate. We didn't put in a mechanism for retrieving the patient's name from the model, so let's put that in.
@@ -644,7 +653,7 @@ Now that we have some way of accessing the data from our model, we can start bui
     }
 ```
 
-Next, we want to be able to listen to changes in the model. More specifically, we want to know when the current position in the model changed. We can add this to our model using [[property change listeners|http://download.oracle.com/javase/tutorial/uiswing/events/propertychangelistener.html]].
+Next, we want to be able to listen to changes in the model. More specifically, we want to know when the current position in the model changed. We can add this to our model using [property change listeners](http://download.oracle.com/javase/tutorial/uiswing/events/propertychangelistener.html).
 
 ```java
     /** Handle property change propagation. */
@@ -849,11 +858,12 @@ We should also update `setDataFeed` so that our custom component is using the mo
 
 ```
 
-Getting excited yet? You should be! If you launch OpenSHAPA and load the plugin up, you can see that our data is being displayed on screen, [[like this|http://dteoh.github.com/openshapa-plugin-dev-guide/imgs/plugin-dv.png]]. You can drag the needle around, hit play, etc. and watch the plugin in action.
+Getting excited yet? You should be! If you launch OpenSHAPA and load the plugin up, you can see that our data is being displayed on screen, [like this](http://dteoh.github.com/openshapa-plugin-dev-guide/imgs/plugin-dv.png). You can drag the needle around, hit play, etc. and watch the plugin in action.
 
 Building a simple plugin like this quickly is fairly easy, especially when the data rate and complexity is extremely low. We have managed to get away from implementing an animation clock, something that will need to be built when dealing with more complex data like video. As long as we use the right data structures and algorithms, we could probably absorb the performance penalty of OpenSHAPA constantly issuing a seek request in favor of a simpler design.
 
 Progress so far is tagged "plugin-vis" on the code repository.
+
 
 ## Building our plugin clock
 
