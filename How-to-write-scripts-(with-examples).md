@@ -194,5 +194,9 @@ end
 Note that we do **not** have to write the variable back to the database. The [[makeReliability]] function will take care of that for us automatically. This is the only function that this is true for.
 
 ## Checking reliability
+Once the reliability variable is coded, we want to compare
 
 ## Printing your data
+
+## Running a script across multiple files
+use require
