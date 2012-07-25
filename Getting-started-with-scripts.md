@@ -27,4 +27,75 @@ begin
 end
 ```
 
-# Script Example: Adding a cell to a variable
+>> **Scripting Tip**: Anything that comes after a `#` character on a line in Ruby is a "comment", which means it won't be run. Use this to explain what you are doing in the code so you remember when you look at the script 6 months from now. This will be used heavily in the examples.
+
+# Script Example
+* [Example-Template.opf](Example-Template.opf)
+
+Lets walk through building a script. For the sake of this example, we'll be using the simple template in the link above. It contains an ID variable with some basic information such as subject number, testdate, birthdate, and condition. Then there is a trial variable that has two arguments: trialnum and outcome. Trial has no cells in it yet. We're going to be modifying this file, so download it and load it up into OpenSHAPA!
+
+### Loading OpenSHAPA Variables into Ruby
+Most scripts begin by first loading the variables we want to work with into Ruby. To do this, we use the function [[getVariable]], which takes a parameter that is simply the name of the variable in OpenSHAPA. It returns the Ruby representation of the variable, which is what we work with. Eventually, we will save any changes to that variable back to the database.
+
+>> **Scripting Tip**: In order to work with a variable in Ruby, it must first be loaded with [[getVariable]]. In order for any changes to that variable to be saved back to OpenSHAPA, you have to send it back from Ruby to OpenSHAPA with [[setVariable]]. Otherwise, any changes done to the variable are not saved (which can be a useful feature).
+
+Example of how to load a variable into Ruby:
+```ruby
+require 'OpenSHAPA_API.rb'
+begin
+    # Load the OpenSHAPA variable "trial" into Ruby variable called trial.
+    # The left hand side of this equation is the name of the Ruby variable.
+    trial = getVariable("trial")
+end
+```
+
+### Adding arguments to a variable
+Now we probably want to do something with that variable that we just loaded.
+Lets start by doing something simple, like adding arguments to a variable.
+We use a method called "add_arg" to do this.
+As hopefully you remember from your Ruby tutorial, methods are functions that are part of classes. 
+In this case, [[add_arg]] is a method of the [[RVariable]] class.
+The basic idea is that a method "belongs" to an instance of a class, so using the above example, the RVariable trial "owns" a function called [[add_arg]] that will add an argument to its cells.
+
+This somewhat confusing thing is probably most easily seen in an example:
+```ruby
+require 'OpenSHAPA_API.rb'
+begin
+    # Load the OpenSHAPA variable "trial" into Ruby variable called trial.
+    trial = getVariable("trial")
+
+    # Now that trial is loaded, lets add an argument called "unit" to it, which would be used
+    # in the experiment to record which unit some equipment was at (or anything, this is OpenSHAPA after all)
+    # Notice how this method is called differently than the getVariable function.
+    trial.add_arg("unit")
+end
+```
+
+### Adding cells to a variable
+Lets do something a little more interesting than just adding an argument.
+Lets add some cells to a column.
+Say that we know that a new trial starts every minute from 0 to 4 minutes, yielding 5 trials. We want to make a new blank cell for each of these trials with the onset set to that time, so it is easy for the coder to code them.
+```ruby
+require 'OpenSHAPA_API.rb'
+begin
+    # Load the OpenSHAPA variable "trial" into Ruby variable called trial.
+    trial = getVariable("trial")
+
+    # We need to loop 5 times from 0 to 4
+    for i in 0..4
+        # Calculate the onset time that we want to set
+        # Remember that all times in OpenSHAPA are milliseconds
+        time = i * 1000 * 60
+
+        # Create the new cell.
+        cell = trial.make_new_cell()
+
+        # Now change the onset of the cell we just created
+        cell.change_arg("onset", time)
+    end
+
+    # Now that the loop is finished (we're outside of the end), write
+    # it back to the database
+    setVariable(trial)
+end
+```
