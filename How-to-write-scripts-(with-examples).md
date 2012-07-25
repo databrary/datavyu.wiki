@@ -51,7 +51,11 @@ The rest of the code generally goes between `begin` and `end` tags like so:
 ```ruby
 require 'OpenSHAPA_API.rb'
 begin
-    # Do stuff here
+    # Get the variables that we want to work with
+
+    # Do something to those variables
+
+    # Write our changes to those variables back to the database
 end
 ```
 
