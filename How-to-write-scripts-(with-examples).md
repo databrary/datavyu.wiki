@@ -127,6 +127,18 @@ end
 
 ## Adding a new variable
 Adding a new variable is also pretty easy, and is done with the [[createVariable]] function.
+The first parameter of createVariable is the name of the new column, and all subsequent parameters are arguments to add to the variable. For example, if we wanted to make a variable called step with three arguments called foot (for the left or right foot), ht (for heel or toe), and direction (forward or backward step), we would do the following:
+```ruby
+# Create a new variable
+require 'OpenSHAPA_API.rb'
+begin
+    # Create the new variable with three arguments
+    step = createVariable("step", "foot", "ht", "direction")
+
+    # Now write it back to the database as a variable without any cells
+    setVariable(step)
+end
+```
 
 ## Checking for typos
 
