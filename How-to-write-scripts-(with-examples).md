@@ -15,6 +15,8 @@ Scripts are just plain text files with a .rb file extension. Any text editor wil
     * [gedit](http://projects.gnome.org/gedit/) (free and open-source)
     * [kate](http://kate-editor.org/) (free and open-source)
 
+>> **Scripting Tip**: Syntax highlighting generally depends on the file extension so the software knows what kind of file it is. If the Ruby Script file does not have the .rb extension, you might not get proper syntax highlighting! Make sure the file ends in .rb!
+
 # Things you should know before starting
 * Each cell has three required fields: onset, offset, and ordinal. Each cell also has at least one argument. 
 * In Ruby, onset, offset, and ordinal are all integers, not strings, and onset and offset are given in **milliseconds** from the beginning of the video (or other data stream), starting at 0.
