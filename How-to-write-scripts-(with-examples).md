@@ -1,3 +1,4 @@
+This is a detailed guide on how to write scripts, and some of the different things that you can do with them. For a more in-depth discussion of each particular method and function, please see the rest of the [[Ruby Scripting Manual]].
 
 # Editing scripts
 
