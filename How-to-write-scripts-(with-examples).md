@@ -180,6 +180,9 @@ end
 ```
 
 ## Making a reliability variable
+Creating a reliability column is another very common task. The idea is that we want to take some subset of cells from an already coded column and create blank or semi-blank cells in a new column for a reliability coder to code, to make sure that two people can see the same things in the data. To do this, we use the function [[makeReliability]].
+
+(to be continued)
 
 ## Checking reliability
 
