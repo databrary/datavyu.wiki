@@ -29,12 +29,12 @@ end
 
 >> **Scripting Tip**: Anything that comes after a `#` character on a line in Ruby is a "comment", which means it won't be run. Use this to explain what you are doing in the code so you remember when you look at the script 6 months from now. This will be used heavily in the examples.
 
-# Script Example
+# Script Examples
 * [Example-Template.opf](Example-Template.opf)
 
 Lets walk through building a script. For the sake of this example, we'll be using the simple template in the link above. It contains an ID variable with some basic information such as subject number, testdate, birthdate, and condition. Then there is a trial variable that has two arguments: trialnum and outcome. Trial has no cells in it yet. We're going to be modifying this file, so download it and load it up into OpenSHAPA!
 
-### Loading OpenSHAPA Variables into Ruby
+## Loading OpenSHAPA Variables into Ruby
 Most scripts begin by first loading the variables we want to work with into Ruby. To do this, we use the function [[getVariable]], which takes a parameter that is simply the name of the variable in OpenSHAPA. It returns the Ruby representation of the variable, which is what we work with. Eventually, we will save any changes to that variable back to the database.
 
 >> **Scripting Tip**: In order to work with a variable in Ruby, it must first be loaded with [[getVariable]]. In order for any changes to that variable to be saved back to OpenSHAPA, you have to send it back from Ruby to OpenSHAPA with [[setVariable]]. Otherwise, any changes done to the variable are not saved (which can be a useful feature).
@@ -49,7 +49,7 @@ begin
 end
 ```
 
-### Adding arguments to a variable
+## Adding arguments to a variable
 Now we probably want to do something with that variable that we just loaded.
 Lets start by doing something simple, like adding arguments to a variable.
 We use a method called "add_arg" to do this.
@@ -71,7 +71,7 @@ begin
 end
 ```
 
-### Adding cells to a variable
+## Adding cells to a variable
 Lets do something a little more interesting than just adding an argument.
 Lets add some cells to a column.
 Say that we know that a new trial starts every minute from 0 to 4 minutes, yielding 5 trials. We want to make a new blank cell for each of these trials with the onset set to that time, so it is easy for the coder to code them.
