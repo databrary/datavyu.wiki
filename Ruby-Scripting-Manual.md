@@ -10,7 +10,7 @@ The database is broken into three different conceptual pieces: Variables, Cells,
 ## Ruby Scripting Table of Contents
 * ### [Basic Ruby Tutorial](http://www.ruby-lang.org/en/documentation/quickstart/)
 
-* ### [[Getting Started With Scripts]]
+* ### [[How to write scripts (with examples)]]
 
 * ### [Script Repository](https://github.com/OpenSHAPA/OpenSHAPA-Example-Scripts)
 
