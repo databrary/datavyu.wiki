@@ -139,7 +139,6 @@ end
 Adding a new variable is also pretty easy, and is done with the [[createVariable]] function.
 The first parameter of createVariable is the name of the new column, and all subsequent parameters are arguments to add to the variable. For example, if we wanted to make a variable called step with three arguments called foot (for the left or right foot), ht (for heel or toe), and direction (forward or backward step), we would do the following:
 ```ruby
-# Create a new variable
 require 'OpenSHAPA_API.rb'
 begin
     # Create the new variable with three arguments
@@ -151,6 +150,34 @@ end
 ```
 
 ## Checking for typos
+Another common use for scripts is to do a quick check for any typos that a coder made.
+This is mostly just in case a coder typed in an invalid code (entered an "h" when only "j" and "k" are considered valid codes) or maybe hit more than one key ("hj" instead of "j" or "k").
+These kinds of scripts are best run immediately after each coding pass so that errors can be caught early and recoded.
+The function used for this is [[checkValidCodes]], which has a somewhat strange parameter setup.
+
+The first parameter of the function is the name of the variable that you want to check, for example, if we wanted to check a variable named "trial", we'd enter "trial" as the first parameter. The rest of the parameters are, in programming lingo, called key/value pairs. The key is the name of an argument in that column, and the value is an array of valid codes for that argument. The function checks each argument against its list of valid codes. This is probably best shown by example, assuming we have the variable above called "step" and we want to check its codes:
+```ruby
+require 'OpenSHAPA_API.rb'
+begin
+    # Check for typos. Notice the square brackets. These denote arrays. So the basic format is:
+    # ... argumentname, [validarg1, validarg2, validarg3], ...
+    checkValidCodes("step", "foot", ["l", "r"], "ht", ["h", "t"], "direction", ["f","b"])
+end
+```
+We can also do this exact same thing in a bit clearer of a way by assigning the valid codes to Ruby variables first:
+```ruby
+require 'OpenSHAPA_API.rb'
+begin
+    # Store each of the valid code arrays into a variable first so it is easier to read
+    footCodes = ["l", "r"]
+    htCodes = ["h", "t"]
+    directionCodes = ["f", "b"]
+
+    # Check for typos. Notice the square brackets. These denote arrays. So the basic format is:
+    # ... argumentname, [validarg1, validarg2, validarg3], ...
+    checkValidCodes("step", "foot", footCodes, "ht", htCodes, "direction", directionCodes)
+end
+```
 
 ## Making a reliability variable
 
