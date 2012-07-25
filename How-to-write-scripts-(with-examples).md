@@ -96,6 +96,9 @@ begin
     # in the experiment to record which unit some equipment was at (or anything, this is OpenSHAPA after all)
     # Notice how this method is called differently than the getVariable function.
     trial.add_arg("unit")
+
+    # Now we have to write back our changes
+    setVariable(trial)
 end
 ```
 
