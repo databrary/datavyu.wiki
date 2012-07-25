@@ -12,6 +12,31 @@ Scripts are just plain text files with a .rb file extension. Any text editor wil
     * [gedit](http://projects.gnome.org/gedit/) (free and open-source)
     * [kate](http://kate-editor.org/) (free and open-source)
 
+# Things you should know before starting
+* Each cell has three required fields: onset, offset, and ordinal. Each cell also has at least one argument. 
+* In Ruby, onset, offset, and ordinal are all integers, not strings, and onset and offset are given in **milliseconds** from the beginning of the video (or other data stream), starting at 0.
+* A cell's arguments are all represented as strings, so if you want to do math with a coded argument, you need to convert it to a number first. You do not need to do this with onset, offset, or ordinal. Those are already numbers. You can do this like so:
+```ruby
+# Set up a variable with a number as a string
+a = "5"
+# Convert it to an integer and save it to a new variable
+b = a.to_i
+# Print some math result
+puts b + b
+```
+* To print something to the console, you have two options: the `p` command and the `puts` command. When in doubt, use `p`, as it will properly format arrays and lists in readable format, instead of mushing them all together like `puts` does. Use them like this:
+```ruby
+# Print 5
+p 5
+
+# Also prints 5
+p 5
+
+# Now to show the difference, print a list
+p [5,6,7,8,9]
+puts [5,6,7,8,9]
+```
+
 # Basic Script Format
 **All scripts must include one line at the top in order to work**:
 ```ruby
@@ -99,3 +124,14 @@ begin
     setVariable(trial)
 end
 ```
+
+## Adding a new variable
+Adding a new variable is also pretty easy, and is done with the [[createVariable]] function.
+
+## Checking for typos
+
+## Making a reliability variable
+
+## Checking reliability
+
+## Printing your data
