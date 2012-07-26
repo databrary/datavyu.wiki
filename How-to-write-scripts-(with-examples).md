@@ -33,6 +33,7 @@ puts b + b
 ```ruby
 # Print 5
 p 5
+* Argument names rules:
 
 # Also prints 5
 puts 5
