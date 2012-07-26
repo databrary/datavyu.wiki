@@ -211,7 +211,7 @@ begin
     
     # As before, File.expand_path with unfold the ~ in the filename to be our users' home directory
     dump_file = File.expand_path("~/Desktop/relcheck.txt")
-    checkReliability("trial", "rel.trial", "trialnumber", dump_file)
+    checkReliability("trial", "rel.trial", "trialnum", dump_file)
 end
 ```
 
