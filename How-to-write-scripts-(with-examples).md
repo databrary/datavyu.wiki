@@ -35,7 +35,7 @@ puts b + b
 p 5
 
 # Also prints 5
-p 5
+puts 5
 
 # Now to show the difference, print a list
 p [5,6,7,8,9]
