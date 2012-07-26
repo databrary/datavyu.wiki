@@ -194,7 +194,22 @@ end
 Note that we do **not** have to write the variable back to the database. The [[makeReliability]] function will take care of that for us automatically. This is the only function that this is true for.
 
 ## Checking reliability
-Once the reliability variable is coded, we want to compare
+Once the reliability variable is coded, we want to compare the cells in the reliability column to those in the primary column. An easy way to do this is to use the [[checkReliability]] function. This function simplifies the process by taking the primary and reliability variables and comparing the cells, giving you some quick at-a-glance statistics about the reliability (such as percent agreement). The function takes four parameters. The first is the primary variable, the second is the reliability variable, the third is the binding argument (more on this in a second), and the fourth is an optional file to write the output to.
+
+The third argument is the tricky one. In order for the function to know which cells to compare, it needs to have some parameter that is unique to each combination of primary and reliability cells. An example of this would be a trial number that is coded into each cell: that way even if we only did every 3rd cell in the reliability column (or some randomized subset), then we know that the primary cell with a certain trial number matches the reliability cell with that same trial number, and we can compare the codes between those two.  It is best to have had this variable carried over when making the reliability column with [[makeReliability]]. Any unique argument will work though, including onsets.
+
+The fourth argument is an optional file to print to. Pass the string representing the location of the file you'd like to write to. See how to do this in the example below:
+```ruby
+require 'OpenSHAPA_API.rb'
+begin
+    # We have two variables that we want to compare, trial and rel.trial. They match on an argument called trialnumber.
+    # We want to dump the results to a file on the desktop.
+    
+    # As before, File.expand_path with unfold the ~ in the filename to be our users' home directory
+    dump_file = File.expand_path("~/Desktop/relcheck.txt")
+    checkReliability("trial", "rel.trial", "trialnumber", dump_file)
+end
+```
 
 ## Printing your data
 
