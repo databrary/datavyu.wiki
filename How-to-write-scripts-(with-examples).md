@@ -184,11 +184,15 @@ end
 ## Making a reliability variable
 Creating a reliability column is another very common task. The idea is that we want to take some subset of cells from an already coded column and create blank or semi-blank cells in a new column for a reliability coder to code, to make sure that two people can see the same things in the data. To do this, we use the function [[makeReliability]].
 
-The first parameter is the variable that we want to create a reliability column **from**, our primary variable. The second is what what we want to call our reliability variable. The rest are the arguments that we want to copy over from the primary variable that we don't want the reliability coder to have to code. This could be things such as the trial number or other non-essential information. It is also very helpful to copy over the onset time of a trial so the reliability coder can just to that point in the video. Given our trial variable above, we want to make a new variable called "rel.trial" with blank offset and outcome arguments, but onset and trialnum should be carried over (we don't care about the reliability coder coding those). We do that like this:
+The first parameter is the variable that we want to create a reliability column **from**, our primary variable. The second is what what we want to call our reliability variable. The third parameter how many cells we want to skip. For example, a value of 2 means "every other cell", a value of 3 is "every third cell", and so on. 1 means copy all of the cells, and 0 means make a blank column.
+
+The rest are the arguments that we want to copy over from the primary variable that we don't want the reliability coder to have to code. This could be things such as the trial number or other non-essential information. It is also very helpful to copy over the onset time of a trial so the reliability coder can just to that point in the video. Given our trial variable above, we want to make a new variable called "rel.trial" with blank offset and outcome arguments, but onset and trialnum should be carried over (we don't care about the reliability coder coding those). We do that like this:
 ```ruby
 require 'OpenSHAPA_API.rb'
 begin
-    makeReliability("trial", "rel.trial", "onset", "trialnum")
+    # Make a new reliability variable that makes a new semi-blank cell for every other primary
+    # cell. Copy over the onset and the trialnum though
+    makeReliability("trial", "rel.trial", 2, "onset", "trialnum")
 end
 ```
 Note that we do **not** have to write the variable back to the database. The [[makeReliability]] function will take care of that for us automatically. This is the only function that this is true for.
