@@ -211,7 +211,7 @@ begin
 end
 ```
 
-## Printing your data
+## Exporting your data
 
 ## Running a script across multiple files
 use require
