@@ -18,7 +18,7 @@ Scripts are just plain text files with a .rb file extension. Any text editor wil
 >> **Scripting Tip**: Syntax highlighting generally depends on the file extension so the software knows what kind of file it is. If the Ruby Script file does not have the .rb extension, you might not get proper syntax highlighting! Make sure the file ends in .rb!
 
 # Things you should know before starting
-* Each cell has three required fields: onset, offset, and ordinal. Each cell also has at least one argument. 
+* Each cell has three required fields: onset, offset, and ordinal. Each cell also has at least one argument.
 * In Ruby, onset, offset, and ordinal are all integers, not strings, and onset and offset are given in **milliseconds** from the beginning of the video (or other data stream), starting at 0.
 * A cell's arguments are all represented as strings, so if you want to do math with a coded argument, you need to convert it to a number first. You do not need to do this with onset, offset, or ordinal. Those are already numbers. You can do this like so:
 ```ruby
@@ -88,7 +88,7 @@ end
 Now we probably want to do something with that variable that we just loaded.
 Lets start by doing something simple, like adding arguments to a variable.
 We use a method called "add_arg" to do this.
-As hopefully you remember from your Ruby tutorial, methods are functions that are part of classes. 
+As hopefully you remember from your Ruby tutorial, methods are functions that are part of classes.
 In this case, [[add_arg]] is a method of the [[RVariable]] class.
 The basic idea is that a method "belongs" to an instance of a class, so using the above example, the RVariable trial "owns" a function called [[add_arg]] that will add an argument to its cells.
 
@@ -209,7 +209,7 @@ require 'OpenSHAPA_API.rb'
 begin
     # We have two variables that we want to compare, trial and rel.trial. They match on an argument called trialnumber.
     # We want to dump the results to a file on the desktop.
-    
+
     # As before, File.expand_path with unfold the ~ in the filename to be our users' home directory
     dump_file = File.expand_path("~/Desktop/relcheck.txt")
     checkReliability("trial", "rel.trial", "trialnum", dump_file)
@@ -217,6 +217,14 @@ end
 ```
 
 ## Exporting your data
+
+There are many ways to export your data.
+We will cover four common approaches here:
+
+1. a straight frame-by-frame dump of what was happening on each frame
+1. a straight dump to an excel file where cells correspond to what was coded in OpenSHAPA
+1. a fancier way of exporting the data that loops through each column and nests cells appropriately
+1. a still fancier way of achieving nesting mentioned in the previous method but if your cells do not necessarily nest.
 
 ## Running a script across multiple files
 use require
