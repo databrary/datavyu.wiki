@@ -218,13 +218,32 @@ end
 
 ## Exporting your data
 
+### Automatic exporting methods
+Coming soon!
+
+### Manual exporting methods
+
 There are many ways to export your data.
 We will cover four common approaches here:
 
+1. a straight dump to CSV file where cells correspond to what was coded in OpenSHAPA
 1. a straight frame-by-frame dump of what was happening on each frame
-1. a straight dump to an excel file where cells correspond to what was coded in OpenSHAPA
 1. a fancier way of exporting the data that loops through each column and nests cells appropriately
 1. a still fancier way of achieving nesting mentioned in the previous method but if your cells do not necessarily nest.
+
+These methods will be covered in the order they are listed above, which also happens to be in order of increasing complexity.
+
+### Method 1: Dumping to a CSV with no modifications at all
+This method is actually much easier to do (only 1 line!) with the new R scripting functions.
+Please see the R guide for instructions.
+However, we will still cover how to do this in Ruby here.
+
+### Method 2: Frame by frame dump
+
+### Method 3: Nested dump
+
+### Method 4: Nested dump with un-nested cells
+
 
 ## Running a script across multiple files
 use require
