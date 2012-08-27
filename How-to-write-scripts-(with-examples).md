@@ -239,6 +239,13 @@ Please see the R guide for instructions.
 However, we will still cover how to do this in Ruby here.
 
 ### Method 2: Frame by frame dump
+We can also dump a file frame by frame if we know the framerate of the video that was coded.
+The idea here is to generate a new row in a spreadsheet for each frame of the video, with the value of each argument in each cell in its own column.
+For long videos, this type of exporting may take too long (a 2 hour video at 30fps is 216,000 rows!), but for short videos this is definitely a very easy way to export files.
+
+To do this, we loop over all of the columns in the spreadsheet and grab the current cell at each time, moving one frame at a time (so there will be an entry for 00:00:033, 00:00:066, and so on, all the way until the end of a video for a 30fps video).
+
+
 
 ### Method 3: Nested dump
 
