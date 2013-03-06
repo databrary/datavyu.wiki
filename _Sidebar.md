@@ -6,7 +6,7 @@
     	* [[Ruby Scripting Manual]]
 	    * [[R Scripting Manual]]
 * **Contributor Guide**
-	* [[Compiling OpenSHAPA]]
+	* [[Compiling Datavyu]]
 	* [[Plugin Dev Guide]]
 	* [[How to contribute code]]
 	* [[Developer FAQ]]

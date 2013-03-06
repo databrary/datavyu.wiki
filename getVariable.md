@@ -1,5 +1,5 @@
 ## Purpose
-Gets a copy of a variable from the OpenSHAPA database and returns a RVariable.
+Gets a copy of a variable from the Datavyu database and returns a RVariable.
 
 ## Parameters
 ### Variable Name

@@ -1,12 +1,12 @@
-This is a listing of gotchas for OpenSHAPA developers:
+This is a listing of gotchas for Datavyu developers:
 
-**Q: Why do I get the following error when attempting to profile OpenSHAPA within netbeans?**
+**Q: Why do I get the following error when attempting to profile Datavyu within netbeans?**
 
 	[exec:exec]
 	Error occurred during initialization of VM
 	Could not find agent library in absolute path: /Applications/NetBeans/NetBeans
 
-**A:** This is a problem with older versions netbeans (6.7 and earlier), to fix this you need ot edit your nbactions.xml file within your OpenSHAPA directory, for mac users you need to include the following (please note you may need to alter this slightly depending on your netbeans version):
+**A:** This is a problem with older versions netbeans (6.7 and earlier), to fix this you need ot edit your nbactions.xml file within your Datavyu directory, for mac users you need to include the following (please note you may need to alter this slightly depending on your netbeans version):
 
 	<action>
 		<actionName>profile</actionName>
@@ -15,7 +15,7 @@ This is a listing of gotchas for OpenSHAPA developers:
 			<goal>org.codehaus.mojo:exec-maven-plugin:1.1:exec</goal>
 		</goals>
 		<properties>
-			<exec.args>-Djava.security.policy=OpenSHAPA.policy -agentpath:/Applications/NetBeans/NetBeans\ 6.7\ M3.app/Contents/Resources/NetBeans/profiler3/lib/deployed/jdk15/mac/libprofilerinterface.jnilib=/Applications/NetBeans/NetBeans\ 6.7\ M3.app/Contents/Resources/NetBeans/profiler3/lib,5140,10 -classpath %classpath au.com.nicta.openshapa.OpenSHAPA</exec.args>
+			<exec.args>-Djava.security.policy=Datavyu.policy -agentpath:/Applications/NetBeans/NetBeans\ 6.7\ M3.app/Contents/Resources/NetBeans/profiler3/lib/deployed/jdk15/mac/libprofilerinterface.jnilib=/Applications/NetBeans/NetBeans\ 6.7\ M3.app/Contents/Resources/NetBeans/profiler3/lib,5140,10 -classpath %classpath au.com.nicta.openshapa.Datavyu</exec.args>
 			<profiler.action>profile</profiler.action>
 			<exec.executable>${profiler.java}</exec.executable>
 		</properties>

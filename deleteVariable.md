@@ -1,5 +1,5 @@
 ## Purpose
-Deletes a variable from the OpenSHAPA database.
+Deletes a variable from the Datavyu database.
 NOTE: This change is immediate and irreversible. Use with care.
 
 ## Parameters

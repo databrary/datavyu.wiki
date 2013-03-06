@@ -1,6 +1,6 @@
-## What is an OpenSHAPA plugin?
+## What is an Datavyu plugin?
 
-OpenSHAPA plugins are extensions used to implement visualizations of datasets with temporal qualities (i.e. your dataset has a time domain). OpenSHAPA ships with two such plugins: a video and audio plugin. The video plugin implements video playback through Quicktime while the audio plugin implements audio plugin through GStreamer.
+Datavyu plugins are extensions used to implement visualizations of datasets with temporal qualities (i.e. your dataset has a time domain). Datavyu ships with two such plugins: a video and audio plugin. The video plugin implements video playback through Quicktime while the audio plugin implements audio plugin through GStreamer.
 
 The goal of the plugin system is to allow developers to create their own extensions for visualizing custom datasets. One real example of a custom non-trivial plugin is an [Air Traffic Control plugin](http://www.youtube.com/watch?v=5mcFQDmMsd4).
 
@@ -27,22 +27,22 @@ The absolute minimum requirements for developing a plugin are:
 
 * [JDK 6](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
 * [Git](http://git-scm.com/): install a client of your choice, we need this so that we can get a copy of all relevant code
-* [Maven](http://maven.apache.org/): for building OpenSHAPA
+* [Maven](http://maven.apache.org/): for building Datavyu
 
 I will assume that, like most Java developers, you are going to be using Eclipse. I would recommend installing the [Sonatype Maven plugin](http://m2eclipse.sonatype.org/installing-m2eclipse.html).
 
 Once you have the tools installed, here is how you get your environment development environment up and running.
 
-1. First, clone the OpenSHAPA source tree.
+1. First, clone the Datavyu source tree.
 	
-		git clone https://github.com/OpenSHAPA/openshapa.git
+		git clone https://github.com/Datavyu/openshapa.git
 	
-2. In Eclipse, import the OpenSHAPA source tree through File -> Import -> Maven -> Existing Maven Projects. Select the OpenSHAPA source tree folder and click finish. Wait a few moments as Maven sets up your project and downloads all dependencies. When done, your Eclipse project should look something like [this](http://dteoh.github.com/openshapa-plugin-dev-guide/imgs/os-package.png). Verify that all is well by running the program (`org.openshapa.OpenSHAPA` is the main entry point).
-3. Next, we would want to clone the OpenSHAPA plugin library source tree.
+2. In Eclipse, import the Datavyu source tree through File -> Import -> Maven -> Existing Maven Projects. Select the Datavyu source tree folder and click finish. Wait a few moments as Maven sets up your project and downloads all dependencies. When done, your Eclipse project should look something like [this](http://dteoh.github.com/openshapa-plugin-dev-guide/imgs/os-package.png). Verify that all is well by running the program (`org.openshapa.Datavyu` is the main entry point).
+3. Next, we would want to clone the Datavyu plugin library source tree.
 
-		git clone https://github.com/OpenSHAPA/openshapa-lib.git
+		git clone https://github.com/Datavyu/openshapa-lib.git
 
-4. Import the plugin library source into Eclipse like you did for the OpenSHAPA source tree.
+4. Import the plugin library source into Eclipse like you did for the Datavyu source tree.
 
 That's it, the development environment is up and running.
 
@@ -100,7 +100,7 @@ We are now going to create an Eclipse project for our plugin.
 		</dependencies>
 	</project>
 
-4. What we have done is set up our Maven script to compile our code to be Java 1.6 compliant. We have also included a dependency on OpenSHAPA's plugin library.
+4. What we have done is set up our Maven script to compile our code to be Java 1.6 compliant. We have also included a dependency on Datavyu's plugin library.
 5. In Eclipse, check the project properties (right click on the project -> Properties). Under Java Build Path make sure that we have JDK 1.6 being used as a library. Under Java Compiler, do not enable project specific settings. Apply and OK.
 
 We now have a base project for developing your plugin. The progress so far is tagged "base-project" in this guide's code repository.
@@ -108,16 +108,16 @@ We now have a base project for developing your plugin. The progress so far is ta
 
 ## Creating a minimal plugin
 
-We have created our base project, it is now time to create a "minimal" plugin. We are just going to implement the bare minimum for our code to be loaded by OpenSHAPA as a plugin.
+We have created our base project, it is now time to create a "minimal" plugin. We are just going to implement the bare minimum for our code to be loaded by Datavyu as a plugin.
 
-In our `heartrate` project, create a top level package for our code to live in. This is usually whatever you have in the Maven group ID and artifact ID. I named my group ID `com.dteoh` and artifact ID `heartrate` so I am going to name my package `com.dteoh.heartrate`. OpenSHAPA doesn't actually care what you name your plugin or plugin packages, but it would be wise to choose something that doesn't conflict with the existing namespace used by OpenSHAPA or any of its dependent libraries.
+In our `heartrate` project, create a top level package for our code to live in. This is usually whatever you have in the Maven group ID and artifact ID. I named my group ID `com.dteoh` and artifact ID `heartrate` so I am going to name my package `com.dteoh.heartrate`. Datavyu doesn't actually care what you name your plugin or plugin packages, but it would be wise to choose something that doesn't conflict with the existing namespace used by Datavyu or any of its dependent libraries.
 
 Now that we have our top level package, let's start by implementing the `org.openshapa.plugins.Plugin` interface. Create a class `HeartRatePlugin` which implements the `Plugin` interface. We now have a bunch of interface methods to implement; most are fairly straight-forward to implement. From a design patterns perspective, `Plugin` is similar to the factory pattern. The main goal of `Plugin` is to create `DataViewer` instances.
 
 
 ### getClassifier
 
-`getClassifier` is used by OpenSHAPA's plugin classification system. What the classification system does is group together plugins that achieve a similar goal. For example, the video plugins shipped with OpenSHAPA are classified as `openshapa.video`. The plugin system uses the classifier to search for similar plugins in the event that the preferred plugin cannot be found or loaded. An example of such a situation is when a Linux user tries to load a project file in OpenSHAPA containing references to videos used by the Quicktime video plugin. Since Linux does not support Quicktime, OpenSHAPA cannot load the Quicktime plugin. However, we have the `openshapa.video` classifier. As it turns out, we have an experimental GStreamer video plugin that can be used to load the videos referenced in the project file.
+`getClassifier` is used by Datavyu's plugin classification system. What the classification system does is group together plugins that achieve a similar goal. For example, the video plugins shipped with Datavyu are classified as `openshapa.video`. The plugin system uses the classifier to search for similar plugins in the event that the preferred plugin cannot be found or loaded. An example of such a situation is when a Linux user tries to load a project file in Datavyu containing references to videos used by the Quicktime video plugin. Since Linux does not support Quicktime, Datavyu cannot load the Quicktime plugin. However, we have the `openshapa.video` classifier. As it turns out, we have an experimental GStreamer video plugin that can be used to load the videos referenced in the project file.
 
 ```java
      @Override public String getClassifier() {
@@ -250,7 +250,7 @@ Finish the `getNewDataViewer` method in `HeartRatePlugin`:
 
 Our constructor sets up an empty `JDialog`. Since Swing objects need to be "used" from the AWT Event Dispatch Thread (EDT), we've got those `if` statements for putting the creation in the right thread,
 
-At the time of writing, OpenSHAPA runs everything in the EDT. As explained in the [Java  tutorials] (http://download.oracle.com/javase/tutorial/uiswing/concurrency/index.html), this really isn't a good idea because we can end up blocking the user interface. This is bad because the unresponsiveness of the program will cause the user to think that the program has crashed. The `if` statement in our constructor is just there when (if) we patch this design problem so that plugins get created outside the EDT.
+At the time of writing, Datavyu runs everything in the EDT. As explained in the [Java  tutorials] (http://download.oracle.com/javase/tutorial/uiswing/concurrency/index.html), this really isn't a good idea because we can end up blocking the user interface. This is bad because the unresponsiveness of the program will cause the user to think that the program has crashed. The `if` statement in our constructor is just there when (if) we patch this design problem so that plugins get created outside the EDT.
 
 
 ### getParentJDialog
@@ -288,7 +288,7 @@ At the time of writing, OpenSHAPA runs everything in the EDT. As explained in th
 
 ### setIdentifier
 
-`setIdentifier` is used by OpenSHAPA to identify data viewer instances. The identifier will be provided to your data viewer; you just need to store it somewhere.
+`setIdentifier` is used by Datavyu to identify data viewer instances. The identifier will be provided to your data viewer; you just need to store it somewhere.
 
 ```java
     /** Data viewer ID. */
@@ -314,7 +314,7 @@ At the time of writing, OpenSHAPA runs everything in the EDT. As explained in th
 ### setOffset
 
 `setOffset` is used to set the playback offset, in milliseconds, of your dataset. You do not have to worry about any of the maths behind implementing
-offsets in playback, OpenSHAPA handles this for you. The only thing you need to do is store the offset somewhere.
+offsets in playback, Datavyu handles this for you. The only thing you need to do is store the offset somewhere.
 
 ```java
     /** Data viewer offset. */
@@ -328,7 +328,7 @@ offsets in playback, OpenSHAPA handles this for you. The only thing you need to 
 
 ### getOffset
 
-`getOffset` is used by OpenSHAPA to retrieve any playback offsets, just return the value given to your data viewer.
+`getOffset` is used by Datavyu to retrieve any playback offsets, just return the value given to your data viewer.
 
 ```java
     @Override public long getOffset() {
@@ -360,9 +360,9 @@ If you don't want to implement anything custom, just return a new `DefaultTrackP
     }
 ```
 
-We will stop implementing interface methods for now because we have the bare minimum for code to be recognized and launched as a plugin. We will now look at the easiest way of getting our plugin loaded by OpenSHAPA.
+We will stop implementing interface methods for now because we have the bare minimum for code to be recognized and launched as a plugin. We will now look at the easiest way of getting our plugin loaded by Datavyu.
 
-Edit `pom.xml` in the OpenSHAPA main source tree. In the `<dependencies>` section, we want to add our plugin project to it. This is why we made our plugin a Maven project. Add the plugin's metadata to OpenSHAPA's dependencies like so:
+Edit `pom.xml` in the Datavyu main source tree. In the `<dependencies>` section, we want to add our plugin project to it. This is why we made our plugin a Maven project. Add the plugin's metadata to Datavyu's dependencies like so:
 
 ```xml
   <dependencies>
@@ -377,14 +377,14 @@ Edit `pom.xml` in the OpenSHAPA main source tree. In the `<dependencies>` sectio
 
 You can of course find out what your plugin's dependency metadata is from the start of `pom.xml`. 
 
-From Eclipse, just do a clean and build of OpenSHAPA, then start OpenSHAPA up. Bring up the data controller and press add data. If we have done things right, we should see our heart rate plugin in the plugins drop down menu like [this](http://dteoh.github.com/openshapa-plugin-dev-guide/imgs/add-data.png). We should also see our file filter like this [this](http://dteoh.github.com/openshapa-plugin-dev-guide/imgs/file-type.png). Let's just open any CSV file; we should get something like [this](http://dteoh.github.com/openshapa-plugin-dev-guide/imgs/iter1.png).
+From Eclipse, just do a clean and build of Datavyu, then start Datavyu up. Bring up the data controller and press add data. If we have done things right, we should see our heart rate plugin in the plugins drop down menu like [this](http://dteoh.github.com/openshapa-plugin-dev-guide/imgs/add-data.png). We should also see our file filter like this [this](http://dteoh.github.com/openshapa-plugin-dev-guide/imgs/file-type.png). Let's just open any CSV file; we should get something like [this](http://dteoh.github.com/openshapa-plugin-dev-guide/imgs/iter1.png).
 
-Mission accomplished! We have a bare minimal plugin loaded by OpenSHAPA. It doesn't do anything useful yet but we are now past the initial hurdle of plugin development. The code for this chapter is tagged "minimal-plugin".
+Mission accomplished! We have a bare minimal plugin loaded by Datavyu. It doesn't do anything useful yet but we are now past the initial hurdle of plugin development. The code for this chapter is tagged "minimal-plugin".
 
 
 ## Reading from the data feed
 
-So far, we have some code that OpenSHAPA recognizes as a plugin. We have only implemented the bare minimum and it doesn't do anything yet. This chapter will focus on implementing reading from the data feed given to `HRDataViewer`.
+So far, we have some code that Datavyu recognizes as a plugin. We have only implemented the bare minimum and it doesn't do anything yet. This chapter will focus on implementing reading from the data feed given to `HRDataViewer`.
 
 
 ### Model our input data
@@ -472,7 +472,7 @@ public class HRModel {
 }
 ```
 
-The model class for now has a constructor where you pass in a CSV data file. It will parse the file and populate our instance variables. Our timestamps from the file are stored in seconds; OpenSHAPA currently measures time in milliseconds so it is easier for us to convert all our timestamps to milliseconds.
+The model class for now has a constructor where you pass in a CSV data file. It will parse the file and populate our instance variables. Our timestamps from the file are stored in seconds; Datavyu currently measures time in milliseconds so it is easier for us to convert all our timestamps to milliseconds.
 
 
 ### setDataFeed
@@ -498,7 +498,7 @@ In `HRDataViewer` let's flesh out the method that reads our input data feed. We 
     }
 ```
 
-The only thing that is missing from this method is error handling. At the time of writing, there is no way to signal to OpenSHAPA that the input file is malformed; it is assumed that the data files that we get are all error free. Our heart rate model constructor handles errors by silently discarding erroneous lines.
+The only thing that is missing from this method is error handling. At the time of writing, there is no way to signal to Datavyu that the input file is malformed; it is assumed that the data files that we get are all error free. Our heart rate model constructor handles errors by silently discarding erroneous lines.
 
 
 ### getDataFeed
@@ -544,7 +544,7 @@ Back at `HRDataViewer`:
 
 The duration is measured in milliseconds.
 
-We are done with this chapter. If you run the plugin in OpenSHAPA and open up the sample data file, you should see that our track is now two hours long. Our progress for this chapter is tagged "plugin-datafeed" in the code repository.
+We are done with this chapter. If you run the plugin in Datavyu and open up the sample data file, you should see that our track is now two hours long. Our progress for this chapter is tagged "plugin-datafeed" in the code repository.
 
 
 ## Seeking through the data feed
@@ -858,9 +858,9 @@ We should also update `setDataFeed` so that our custom component is using the mo
 
 ```
 
-Getting excited yet? You should be! If you launch OpenSHAPA and load the plugin up, you can see that our data is being displayed on screen, [like this](http://dteoh.github.com/openshapa-plugin-dev-guide/imgs/plugin-dv.png). You can drag the needle around, hit play, etc. and watch the plugin in action.
+Getting excited yet? You should be! If you launch Datavyu and load the plugin up, you can see that our data is being displayed on screen, [like this](http://dteoh.github.com/openshapa-plugin-dev-guide/imgs/plugin-dv.png). You can drag the needle around, hit play, etc. and watch the plugin in action.
 
-Building a simple plugin like this quickly is fairly easy, especially when the data rate and complexity is extremely low. We have managed to get away from implementing an animation clock, something that will need to be built when dealing with more complex data like video. As long as we use the right data structures and algorithms, we could probably absorb the performance penalty of OpenSHAPA constantly issuing a seek request in favor of a simpler design.
+Building a simple plugin like this quickly is fairly easy, especially when the data rate and complexity is extremely low. We have managed to get away from implementing an animation clock, something that will need to be built when dealing with more complex data like video. As long as we use the right data structures and algorithms, we could probably absorb the performance penalty of Datavyu constantly issuing a seek request in favor of a simpler design.
 
 Progress so far is tagged "plugin-vis" on the code repository.
 
@@ -871,7 +871,7 @@ To implement the rest of the `DataViewer` interface relating to playback, we are
 
 `java.util.Timer` provides a general purpose timing mechanism. You can schedule the timer in units of milliseconds and it runs in its own thread. `javax.swing.Timer` is similar to the `java.util.Timer` class; the main difference is that `javax.swing.Timer` runs in the EDT. `java.util.concurrent.ScheduledExecutorService` is similar to `java.util.Timer`. The most important difference, in my opinion, is that `java.util.concurrent.ScheduledExecutorService` allows you to schedule tasks in units other than milliseconds. Another possible advantage is that you can return results from your periodic tasks.
 
-I think building a clock using the `java.util.concurrent.ScheduledExecutorService` is the best option. The reason for this is that OpenSHAPA can set playback speeds of up to 32 times normal (1:1) speed. For extremely low data rates, using the other timing mechanisms is OK, but for something that is faster (such as video playback) millisecond resolution is not acceptable; you will end up with drift in playback. Using `java.util.concurrent.ScheduledExecutorService` is *not* a guarantee against drift as there are other issues that affect the accuracy of the timing mechanism such as the resolution of timers provided by the operating system.
+I think building a clock using the `java.util.concurrent.ScheduledExecutorService` is the best option. The reason for this is that Datavyu can set playback speeds of up to 32 times normal (1:1) speed. For extremely low data rates, using the other timing mechanisms is OK, but for something that is faster (such as video playback) millisecond resolution is not acceptable; you will end up with drift in playback. Using `java.util.concurrent.ScheduledExecutorService` is *not* a guarantee against drift as there are other issues that affect the accuracy of the timing mechanism such as the resolution of timers provided by the operating system.
 
 Here is our clock class. It provides the abstractions for running a periodic task and the calculations for the delay in-between tasks based on the framerate and playback speed. We can also check if the clock is ticking.
 
@@ -1008,13 +1008,13 @@ This method is used to start visualization playback. We will need to handle the 
     }
 ```
 
-This is it for building our playback clock; the plugin no longer relies the OpenSHAPA clock. If we have a heart monitor giving data at much more frequent intervals, all we will need to update is the `getFrameRate` method such that it returns the new frequency.
+This is it for building our playback clock; the plugin no longer relies the Datavyu clock. If we have a heart monitor giving data at much more frequent intervals, all we will need to update is the `getFrameRate` method such that it returns the new frequency.
 
 Progress so far is tagged "plugin-clock" in the code repository.
 
 ## Storing and loading DataViewer settings
 
-If you are building a plugin where user settings for each DataViewer will need to be saved, then you can take advantage of the `storeSettings` and `loadSettings` methods. When a user saves their work to an OpenSHAPA project file, data viewer settings will be stored in and loaded from the project file if these methods are implemented.
+If you are building a plugin where user settings for each DataViewer will need to be saved, then you can take advantage of the `storeSettings` and `loadSettings` methods. When a user saves their work to an Datavyu project file, data viewer settings will be stored in and loaded from the project file if these methods are implemented.
 
 ### storeSettings
 
@@ -1060,7 +1060,7 @@ Here is how you can load settings stored using `Properties`:
 
 ### storeDefaults and loadDefaults
 
-Actually, we don't have to write code for storing and restoring offsets. Since this functionality needs to be supported by all plugins, there are utility methods included in the OpenSHAPA lib that we can use.
+Actually, we don't have to write code for storing and restoring offsets. Since this functionality needs to be supported by all plugins, there are utility methods included in the Datavyu lib that we can use.
 
 ```java
     @Override public void storeSettings(final OutputStream os) {
@@ -1088,7 +1088,7 @@ Code for this chapter is tagged "plugin-settings".
 
 ## Signalling change
 
-If your plugin has custom user settings that need to be saved, there is a (crude) mechanism for signalling to OpenSHAPA that something has changed and that the user should be prompted to save their work when the program shuts down. This mechanism is the `ViewerStateListener` interface. OpenSHAPA will register a listener to each `DataViewer` instance. The listener can then be signalled to indicate change.
+If your plugin has custom user settings that need to be saved, there is a (crude) mechanism for signalling to Datavyu that something has changed and that the user should be prompted to save their work when the program shuts down. This mechanism is the `ViewerStateListener` interface. Datavyu will register a listener to each `DataViewer` instance. The listener can then be signalled to indicate change.
 
 To add support for `ViewerStateListener` in `HRDataViewer`, modify the constructor such that we make a list to keep track of registered listeners.
 
@@ -1188,15 +1188,15 @@ Finally, we need to return our `CustomActions` implementation in `HRDataViewer`:
     }
 ```
 
-If we run OpenSHAPA (you may need to do a clean and build first) and load our heart rate plugin, we should see [[our custom action button|http://dteoh.github.com/openshapa-plugin-dev-guide/imgs/action-button.png]].
+If we run Datavyu (you may need to do a clean and build first) and load our heart rate plugin, we should see [[our custom action button|http://dteoh.github.com/openshapa-plugin-dev-guide/imgs/action-button.png]].
 
 Code for this chapter is tagged "plugin-actions".
 
 ## Reading from the datastore
 
-At the time of writing, there is a very basic API for reading OpenSHAPA's database. This API is available through the `DataViewer`'s `setDatastore` interface method. After the data viewer is created, OpenSHAPA will call this method and pass the data viewer an instance of `Datastore`.
+At the time of writing, there is a very basic API for reading Datavyu's database. This API is available through the `DataViewer`'s `setDatastore` interface method. After the data viewer is created, Datavyu will call this method and pass the data viewer an instance of `Datastore`.
 
-The `Datastore` lets you retrieve a list of all variables (columns in the OpenSHAPA spreadsheet) through the `getAllVariables` method. Each variable is wrapped by the `Variable` interface.
+The `Datastore` lets you retrieve a list of all variables (columns in the Datavyu spreadsheet) through the `getAllVariables` method. Each variable is wrapped by the `Variable` interface.
 
 The `Variable` interface allows you to:
 
@@ -1254,7 +1254,7 @@ Let's change our implementation of `clearDataFeed` to take care of the first iss
     }
 ```
 
-We have event listeners in two places: the data viewer (`ViewerStateListener`) and the `HRModel` (`PropertyChangeListener`). For the data viewer, OpenSHAPA will automatically de-register itself so there is nothing else we have to do. For the model, we need to find out what listens to it and get those listeners to de-register themselves. In Eclipse, we can ask it to find what calls `addPositionListener` defined in `HRModel`. The only class that calls the method is `HRPanel`'s `setModel` method. We will add a method to undo the registration in `HRPanel`:
+We have event listeners in two places: the data viewer (`ViewerStateListener`) and the `HRModel` (`PropertyChangeListener`). For the data viewer, Datavyu will automatically de-register itself so there is nothing else we have to do. For the model, we need to find out what listens to it and get those listeners to de-register themselves. In Eclipse, we can ask it to find what calls `addPositionListener` defined in `HRModel`. The only class that calls the method is `HRPanel`'s `setModel` method. We will add a method to undo the registration in `HRPanel`:
 
 ```java
     public void removeModel() {
@@ -1300,7 +1300,7 @@ That's it for releasing resources. The code for this chapter is tagged "plugin-r
 
 ## Distributing the plugin as a JAR
 
-Up until now, the plugin has been loaded by OpenSHAPA through a Maven dependency. To be able to distribute our plugin to other users, we need to compile our code into a JAR and then install the JAR in OpenSHAPA's plugin directory.
+Up until now, the plugin has been loaded by Datavyu through a Maven dependency. To be able to distribute our plugin to other users, we need to compile our code into a JAR and then install the JAR in Datavyu's plugin directory.
 
 To compile our plugin into a JAR, we can take advantage of the [[Maven Shade Plugin|http://maven.apache.org/plugins/maven-shade-plugin/]]. This Maven plugin will compile our code and its dependencies into a single JAR. Update `pom.xml` with the following `<build>`:
 
@@ -1340,10 +1340,10 @@ To compile our plugin into a JAR, we can take advantage of the [[Maven Shade Plu
 
 To compile the JAR, run the `mvn package` command. The compiled JAR can be found at `PLUGIN_ROOT/target/<artifact name>-dist.jar`. `PLUGIN_ROOT` is the path to the root directory of the plugin project.
 
-Installing the JAR involves copying the JAR to OpenSHAPA's plugin directory.
+Installing the JAR involves copying the JAR to Datavyu's plugin directory.
 
-On Windows, this directory is `%USERPROFILE%\Application Data\NICTA\OpenSHAPA\plugins\`.
+On Windows, this directory is `%USERPROFILE%\Application Data\NICTA\Datavyu\plugins\`.
 
-On OSX, this directory is `~/Library/Application Support/OpenSHAPA/plugins/`.
+On OSX, this directory is `~/Library/Application Support/Datavyu/plugins/`.
 
 The updated build script in this chapter is available from the repository and is tagged "plugin-build-script".

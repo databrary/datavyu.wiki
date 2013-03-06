@@ -1,5 +1,5 @@
 ## Purpose
-To create a new variable to use in OpenSHAPA. NOTE: This function simple creates a new RVariable with a list of arguments, it does not write that variable back to the OpenSHAPA database unless you write it back with [[setVariable]].
+To create a new variable to use in Datavyu. NOTE: This function simple creates a new RVariable with a list of arguments, it does not write that variable back to the Datavyu database unless you write it back with [[setVariable]].
 
 ## Parameters
 
@@ -21,7 +21,7 @@ comments = createVariable("comments")
 
 # You can add cells and what not here if you want to
 
-# Write it back to the OpenSHAPA DB
+# Write it back to the Datavyu DB
 setVariable(trial)
 setVariable(comments)
 ```

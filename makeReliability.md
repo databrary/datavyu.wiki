@@ -1,6 +1,6 @@
 ## Purpose
 Shortcut method to create a reliability column based on a previously coded column.
-Note: This function will immediately write the new column back to the OpenSHAPA database.
+Note: This function will immediately write the new column back to the Datavyu database.
 
 ## Parameters
 

@@ -1,7 +1,7 @@
 ## Purpose
-Function for loading an OpenSHAPA file into Ruby.
+Function for loading an Datavyu file into Ruby.
 This function is very useful for looping over entire studies, performing an operation
-on each OpenSHAPA file in the study, such as printing an entire study or adding a column
+on each Datavyu file in the study, such as printing an entire study or adding a column
 to every file in the study.
 
 Additionally, it is important to note that loadDB will return the database as a Ruby variable

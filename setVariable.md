@@ -1,16 +1,16 @@
 ## Purpose
-Write a variable back into the OpenSHAPA database. NOTE: If you do not write a variable back, then no changes made to the variable inside of a Ruby script will be saved back to the database.
+Write a variable back into the Datavyu database. NOTE: If you do not write a variable back, then no changes made to the variable inside of a Ruby script will be saved back to the database.
 
 ## Parameters
 
 ### Name (optional)
-Sets the name of the variable being written back into OpenSHAPA
+Sets the name of the variable being written back into Datavyu
 ### RVariable to write back
 The variable that you want to write back to the database.
 
 ## Examples
 ```ruby
-# Get the variable from OpenSHAPA
+# Get the variable from Datavyu
 trial = getVariable("trial")
 
 # Change something

@@ -1,5 +1,5 @@
 ## Purpose
-Function for saving an OpenSHAPA database to a file.
+Function for saving an Datavyu database to a file.
 The filename must be a full path to where you want to save.
 See example below for a good way to do this.
 

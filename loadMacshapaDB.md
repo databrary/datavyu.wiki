@@ -1,6 +1,6 @@
 ## Purpose
 Function for loading a MacSHAPA Closed database file into Ruby.
-This function is for loading old MacSHAPA files into OpenSHAPA's Ruby interface, where they can then be saved as standard OpenSHAPA files using [[saveDB]].
+This function is for loading old MacSHAPA files into Datavyu's Ruby interface, where they can then be saved as standard Datavyu files using [[saveDB]].
 
 Additionally, it is important to note that loadMacshapaDB will return the database as a Ruby variable
 that can be stored. In order to use the loaded database with any other function in the API,

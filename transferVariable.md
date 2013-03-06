@@ -1,20 +1,20 @@
 ## Purpose
-Function for transfering an OpenSHAPA variable from one OpenSHAPA database to another.
+Function for transfering an Datavyu variable from one Datavyu database to another.
 You can also select whether or not the variable should be removed from the original database
 upon transfer.
 
-This is useful for reducing the size of large OpenSHAPA database files by moving columns
+This is useful for reducing the size of large Datavyu database files by moving columns
 into separate files, or breaking up a file so two coders can work on different columns
 at the same time. The files can then be merged back together.
 
 ## Parameters
 
-### Source Database (String to OpenSHAPA DB file)
+### Source Database (String to Datavyu DB file)
 The database we want to transfer a variable FROM.
 If a blank string is passed to this variable (`""`), then the database that is currently
 in `$db` (i.e., the currently opened database) will be used.
 
-### Target Database (String to OpenSHAPA DB file)
+### Target Database (String to Datavyu DB file)
 The database we want to transfer a variable TO.
 If a blank string is passed to this variable (`""`), then the database that is currently
 in `$db` (i.e., the currently opened database) will be used.

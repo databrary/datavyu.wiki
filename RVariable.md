@@ -2,10 +2,10 @@
 
 ***
 
-This class represents OpenSHAPA variables (columns) in Ruby. Each variable has an array called cells that contains cells in [[RCell]] format. The basic way to access these cells is to loop over them, for example:
+This class represents Datavyu variables (columns) in Ruby. Each variable has an array called cells that contains cells in [[RCell]] format. The basic way to access these cells is to loop over them, for example:
 
 ```ruby
-# First get the variable from the OpenSHAPA 
+# First get the variable from the Datavyu 
 # database and load it into a Ruby object called var
 var = getVariable("trial")  
 

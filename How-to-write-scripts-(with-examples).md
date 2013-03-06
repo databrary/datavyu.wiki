@@ -46,13 +46,13 @@ puts [5,6,7,8,9]
 # Basic Script Format
 **All scripts must include one line at the top in order to work**:
 ```ruby
-require 'OpenSHAPA_API.rb'
+require 'Datavyu_API.rb'
 ```
-What this line does is load all of the helper functions that help Ruby talk to the OpenSHAPA database. This line is necessary for all scripts that are run inside of OpenSHAPA.
+What this line does is load all of the helper functions that help Ruby talk to the Datavyu database. This line is necessary for all scripts that are run inside of Datavyu.
 
 The rest of the code generally goes between `begin` and `end` tags like so:
 ```ruby
-require 'OpenSHAPA_API.rb'
+require 'Datavyu_API.rb'
 begin
     # Get the variables that we want to work with
 
@@ -67,18 +67,18 @@ end
 # Script Examples
 * [Example-Template.opf](Example-Template.opf)
 
-Lets walk through building a script. For the sake of this example, we'll be using the simple template in the link above. It contains an ID variable with some basic information such as subject number, testdate, birthdate, and condition. Then there is a trial variable that has two arguments: trialnum and outcome. Trial has no cells in it yet. We're going to be modifying this file, so download it and load it up into OpenSHAPA!
+Lets walk through building a script. For the sake of this example, we'll be using the simple template in the link above. It contains an ID variable with some basic information such as subject number, testdate, birthdate, and condition. Then there is a trial variable that has two arguments: trialnum and outcome. Trial has no cells in it yet. We're going to be modifying this file, so download it and load it up into Datavyu!
 
-## Loading OpenSHAPA Variables into Ruby
-Most scripts begin by first loading the variables we want to work with into Ruby. To do this, we use the function [[getVariable]], which takes a parameter that is simply the name of the variable in OpenSHAPA. It returns the Ruby representation of the variable, which is what we work with. Eventually, we will save any changes to that variable back to the database.
+## Loading Datavyu Variables into Ruby
+Most scripts begin by first loading the variables we want to work with into Ruby. To do this, we use the function [[getVariable]], which takes a parameter that is simply the name of the variable in Datavyu. It returns the Ruby representation of the variable, which is what we work with. Eventually, we will save any changes to that variable back to the database.
 
->> **Scripting Tip**: In order to work with a variable in Ruby, it must first be loaded with [[getVariable]]. In order for any changes to that variable to be saved back to OpenSHAPA, you have to send it back from Ruby to OpenSHAPA with [[setVariable]]. Otherwise, any changes done to the variable are not saved (which can be a useful feature).
+>> **Scripting Tip**: In order to work with a variable in Ruby, it must first be loaded with [[getVariable]]. In order for any changes to that variable to be saved back to Datavyu, you have to send it back from Ruby to Datavyu with [[setVariable]]. Otherwise, any changes done to the variable are not saved (which can be a useful feature).
 
 Example of how to load a variable into Ruby:
 ```ruby
-require 'OpenSHAPA_API.rb'
+require 'Datavyu_API.rb'
 begin
-    # Load the OpenSHAPA variable "trial" into Ruby variable called trial.
+    # Load the Datavyu variable "trial" into Ruby variable called trial.
     # The left hand side of this equation is the name of the Ruby variable.
     trial = getVariable("trial")
 end
@@ -94,13 +94,13 @@ The basic idea is that a method "belongs" to an instance of a class, so using th
 
 This somewhat confusing thing is probably most easily seen in an example:
 ```ruby
-require 'OpenSHAPA_API.rb'
+require 'Datavyu_API.rb'
 begin
-    # Load the OpenSHAPA variable "trial" into Ruby variable called trial.
+    # Load the Datavyu variable "trial" into Ruby variable called trial.
     trial = getVariable("trial")
 
     # Now that trial is loaded, lets add an argument called "unit" to it, which would be used
-    # in the experiment to record which unit some equipment was at (or anything, this is OpenSHAPA after all)
+    # in the experiment to record which unit some equipment was at (or anything, this is Datavyu after all)
     # Notice how this method is called differently than the getVariable function.
     trial.add_arg("unit")
 
@@ -114,15 +114,15 @@ Lets do something a little more interesting than just adding an argument.
 Lets add some cells to a column.
 Say that we know that a new trial starts every minute from 0 to 4 minutes, yielding 5 trials. We want to make a new blank cell for each of these trials with the onset set to that time, so it is easy for the coder to code them.
 ```ruby
-require 'OpenSHAPA_API.rb'
+require 'Datavyu_API.rb'
 begin
-    # Load the OpenSHAPA variable "trial" into Ruby variable called trial.
+    # Load the Datavyu variable "trial" into Ruby variable called trial.
     trial = getVariable("trial")
 
     # We need to loop 5 times from 0 to 4
     for i in 0..4
         # Calculate the onset time that we want to set
-        # Remember that all times in OpenSHAPA are milliseconds
+        # Remember that all times in Datavyu are milliseconds
         time = i * 1000 * 60
 
         # Create the new cell.
@@ -142,7 +142,7 @@ end
 Adding a new variable is also pretty easy, and is done with the [[createVariable]] function.
 The first parameter of createVariable is the name of the new column, and all subsequent parameters are arguments to add to the variable. For example, if we wanted to make a variable called step with three arguments called foot (for the left or right foot), ht (for heel or toe), and direction (forward or backward step), we would do the following:
 ```ruby
-require 'OpenSHAPA_API.rb'
+require 'Datavyu_API.rb'
 begin
     # Create the new variable with three arguments
     step = createVariable("step", "foot", "ht", "direction")
@@ -160,7 +160,7 @@ The function used for this is [[checkValidCodes]], which has a somewhat strange 
 
 The first parameter of the function is the name of the variable that you want to check, for example, if we wanted to check a variable named "trial", we'd enter "trial" as the first parameter. The rest of the parameters are, in programming lingo, called key/value pairs. The key is the name of an argument in that column, and the value is an array of valid codes for that argument. The function checks each argument against its list of valid codes. This is probably best shown by example, assuming we have the variable above called "step" and we want to check its codes:
 ```ruby
-require 'OpenSHAPA_API.rb'
+require 'Datavyu_API.rb'
 begin
     # Check for typos. Notice the square brackets. These denote arrays. So the basic format is:
     # ... argumentname, [validarg1, validarg2, validarg3], ...
@@ -169,7 +169,7 @@ end
 ```
 We can also do this exact same thing in a bit clearer of a way by assigning the valid codes to Ruby variables first:
 ```ruby
-require 'OpenSHAPA_API.rb'
+require 'Datavyu_API.rb'
 begin
     # Store each of the valid code arrays into a variable first so it is easier to read
     footCodes = ["l", "r"]
@@ -189,7 +189,7 @@ The first parameter is the variable that we want to create a reliability column 
 
 The rest are the arguments that we want to copy over from the primary variable that we don't want the reliability coder to have to code. This could be things such as the trial number or other non-essential information. It is also very helpful to copy over the onset time of a trial so the reliability coder can just to that point in the video. Given our trial variable above, we want to make a new variable called "rel.trial" with blank offset and outcome arguments, but onset and trialnum should be carried over (we don't care about the reliability coder coding those). We do that like this:
 ```ruby
-require 'OpenSHAPA_API.rb'
+require 'Datavyu_API.rb'
 begin
     # Make a new reliability variable that makes a new semi-blank cell for every other primary
     # cell. Copy over the onset and the trialnum though
@@ -205,7 +205,7 @@ The third argument is the tricky one. In order for the function to know which ce
 
 The fourth argument is an optional file to print to. Pass the string representing the location of the file you'd like to write to. See how to do this in the example below:
 ```ruby
-require 'OpenSHAPA_API.rb'
+require 'Datavyu_API.rb'
 begin
     # We have two variables that we want to compare, trial and rel.trial. They match on an argument called trialnumber.
     # We want to dump the results to a file on the desktop.
@@ -226,7 +226,7 @@ Coming soon!
 There are many ways to export your data.
 We will cover four common approaches here:
 
-1. a straight dump to CSV file where cells correspond to what was coded in OpenSHAPA
+1. a straight dump to CSV file where cells correspond to what was coded in Datavyu
 1. a straight frame-by-frame dump of what was happening on each frame
 1. a fancier way of exporting the data that loops through each column and nests cells appropriately
 1. a still fancier way of achieving nesting mentioned in the previous method but if your cells do not necessarily nest.

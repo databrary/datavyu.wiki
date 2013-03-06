@@ -1,1 +1,1 @@
-[How to create an OpenSHAPA plugin](https://github.com/OpenSHAPA/openshapa-plugin-dev-guide/wiki)
+[How to create an Datavyu plugin](https://github.com/Datavyu/openshapa-plugin-dev-guide/wiki)
