@@ -18,7 +18,7 @@ In this guide, I am going to walk you through creating a heart rate plugin. The 
 	<timestamp n>,<heart rate n>
 
 
-[Here's the CSV file we will be using.](https://github.com/dteoh/openshapa-plugin-dev-guide/blob/master/data/hrdata.csv) We get a data point every second, for two hours. The data has been generated using Matlab.
+[Here's the CSV file we will be using.](https://github.com/dteoh/datavyu-plugin-dev-guide/blob/master/data/hrdata.csv) We get a data point every second, for two hours. The data has been generated using Matlab.
 
 
 ## Setting up your development environment
@@ -35,12 +35,12 @@ Once you have the tools installed, here is how you get your environment developm
 
 1. First, clone the Datavyu source tree.
 	
-		git clone https://github.com/Datavyu/openshapa.git
+		git clone https://github.com/Datavyu/datavyu.git
 	
-2. In Eclipse, import the Datavyu source tree through File -> Import -> Maven -> Existing Maven Projects. Select the Datavyu source tree folder and click finish. Wait a few moments as Maven sets up your project and downloads all dependencies. When done, your Eclipse project should look something like [this](http://dteoh.github.com/openshapa-plugin-dev-guide/imgs/os-package.png). Verify that all is well by running the program (`org.openshapa.Datavyu` is the main entry point).
+2. In Eclipse, import the Datavyu source tree through File -> Import -> Maven -> Existing Maven Projects. Select the Datavyu source tree folder and click finish. Wait a few moments as Maven sets up your project and downloads all dependencies. When done, your Eclipse project should look something like [this](http://dteoh.github.com/datavyu-plugin-dev-guide/imgs/os-package.png). Verify that all is well by running the program (`org.datavyu.Datavyu` is the main entry point).
 3. Next, we would want to clone the Datavyu plugin library source tree.
 
-		git clone https://github.com/Datavyu/openshapa-lib.git
+		git clone https://github.com/Datavyu/datavyu-lib.git
 
 4. Import the plugin library source into Eclipse like you did for the Datavyu source tree.
 
@@ -66,8 +66,8 @@ We are now going to create an Eclipse project for our plugin.
 
 		<repositories>
 			<repository>
-				<id>openshapa</id>
-				<url>http://openshapa.org/maven2</url>
+				<id>datavyu</id>
+				<url>http://datavyu.org/maven2</url>
 				<layout>default</layout>
 			</repository>
 
@@ -93,8 +93,8 @@ We are now going to create an Eclipse project for our plugin.
 
 		<dependencies>
 			<dependency>
-				<groupId>org.openshapa</groupId>
-				<artifactId>openshapa-lib</artifactId>
+				<groupId>org.datavyu</groupId>
+				<artifactId>datavyu-lib</artifactId>
 				<version>0.0.58</version>
 			</dependency>
 		</dependencies>
@@ -112,12 +112,12 @@ We have created our base project, it is now time to create a "minimal" plugin. W
 
 In our `heartrate` project, create a top level package for our code to live in. This is usually whatever you have in the Maven group ID and artifact ID. I named my group ID `com.dteoh` and artifact ID `heartrate` so I am going to name my package `com.dteoh.heartrate`. Datavyu doesn't actually care what you name your plugin or plugin packages, but it would be wise to choose something that doesn't conflict with the existing namespace used by Datavyu or any of its dependent libraries.
 
-Now that we have our top level package, let's start by implementing the `org.openshapa.plugins.Plugin` interface. Create a class `HeartRatePlugin` which implements the `Plugin` interface. We now have a bunch of interface methods to implement; most are fairly straight-forward to implement. From a design patterns perspective, `Plugin` is similar to the factory pattern. The main goal of `Plugin` is to create `DataViewer` instances.
+Now that we have our top level package, let's start by implementing the `org.datavyu.plugins.Plugin` interface. Create a class `HeartRatePlugin` which implements the `Plugin` interface. We now have a bunch of interface methods to implement; most are fairly straight-forward to implement. From a design patterns perspective, `Plugin` is similar to the factory pattern. The main goal of `Plugin` is to create `DataViewer` instances.
 
 
 ### getClassifier
 
-`getClassifier` is used by Datavyu's plugin classification system. What the classification system does is group together plugins that achieve a similar goal. For example, the video plugins shipped with Datavyu are classified as `openshapa.video`. The plugin system uses the classifier to search for similar plugins in the event that the preferred plugin cannot be found or loaded. An example of such a situation is when a Linux user tries to load a project file in Datavyu containing references to videos used by the Quicktime video plugin. Since Linux does not support Quicktime, Datavyu cannot load the Quicktime plugin. However, we have the `openshapa.video` classifier. As it turns out, we have an experimental GStreamer video plugin that can be used to load the videos referenced in the project file.
+`getClassifier` is used by Datavyu's plugin classification system. What the classification system does is group together plugins that achieve a similar goal. For example, the video plugins shipped with Datavyu are classified as `datavyu.video`. The plugin system uses the classifier to search for similar plugins in the event that the preferred plugin cannot be found or loaded. An example of such a situation is when a Linux user tries to load a project file in Datavyu containing references to videos used by the Quicktime video plugin. Since Linux does not support Quicktime, Datavyu cannot load the Quicktime plugin. However, we have the `datavyu.video` classifier. As it turns out, we have an experimental GStreamer video plugin that can be used to load the videos referenced in the project file.
 
 ```java
      @Override public String getClassifier() {
@@ -130,7 +130,7 @@ If you don't know what classification to use for your plugin, don't worry about 
 
 ### getFilters
 
-`getFilters` returns an array of `org.openshapa.plugins.Filter`s for describing the types of files that the plugin can open. Each array element denotes a separate group. For example, the video plugin is also able to open audio files so it returns two `Filter`s: one for video files (mpeg, mp4, avi) and another for audio files (mp3, wav).
+`getFilters` returns an array of `org.datavyu.plugins.Filter`s for describing the types of files that the plugin can open. Each array element denotes a separate group. For example, the video plugin is also able to open audio files so it returns two `Filter`s: one for video files (mpeg, mp4, avi) and another for audio files (mp3, wav).
 
 Since our heart rate plugin is only going to open CSV files, we only need one `Filter`.
 
@@ -187,7 +187,7 @@ Since our heart rate plugin is only going to open CSV files, we only need one `F
     }
 ```
 
-There are two more interface methods to implement, `getNewDataViewer` and `getViewerClass`, but we can't proceed until we implement another plugin interface. Create a class which implements the `org.openshapa.plugins.DataViewer` interface. I named mine `HRDataViewer` and placed it in the same package as our plugin class. We will stub this class out later.
+There are two more interface methods to implement, `getNewDataViewer` and `getViewerClass`, but we can't proceed until we implement another plugin interface. Create a class which implements the `org.datavyu.plugins.DataViewer` interface. I named mine `HRDataViewer` and placed it in the same package as our plugin class. We will stub this class out later.
 
 
 ### getNewDataViewer
@@ -339,7 +339,7 @@ offsets in playback, Datavyu handles this for you. The only thing you need to do
 
 ### getTrackPainter
 
-`getTrackPainter` is used to retrieve any custom implementations of a `TrackPainter`. `TrackPainter` allows you to visualize data as it would appear on the tracks interface. [[Here is an example of the audio plugin's custom `TrackPainter`|http://dteoh.github.com/openshapa-plugin-dev-guide/imgs/trackpainter.png]].
+`getTrackPainter` is used to retrieve any custom implementations of a `TrackPainter`. `TrackPainter` allows you to visualize data as it would appear on the tracks interface. [[Here is an example of the audio plugin's custom `TrackPainter`|http://dteoh.github.com/datavyu-plugin-dev-guide/imgs/trackpainter.png]].
 
 If you don't want to implement anything custom, just return a new `DefaultTrackPainter`.
 
@@ -377,7 +377,7 @@ Edit `pom.xml` in the Datavyu main source tree. In the `<dependencies>` section,
 
 You can of course find out what your plugin's dependency metadata is from the start of `pom.xml`. 
 
-From Eclipse, just do a clean and build of Datavyu, then start Datavyu up. Bring up the data controller and press add data. If we have done things right, we should see our heart rate plugin in the plugins drop down menu like [this](http://dteoh.github.com/openshapa-plugin-dev-guide/imgs/add-data.png). We should also see our file filter like this [this](http://dteoh.github.com/openshapa-plugin-dev-guide/imgs/file-type.png). Let's just open any CSV file; we should get something like [this](http://dteoh.github.com/openshapa-plugin-dev-guide/imgs/iter1.png).
+From Eclipse, just do a clean and build of Datavyu, then start Datavyu up. Bring up the data controller and press add data. If we have done things right, we should see our heart rate plugin in the plugins drop down menu like [this](http://dteoh.github.com/datavyu-plugin-dev-guide/imgs/add-data.png). We should also see our file filter like this [this](http://dteoh.github.com/datavyu-plugin-dev-guide/imgs/file-type.png). Let's just open any CSV file; we should get something like [this](http://dteoh.github.com/datavyu-plugin-dev-guide/imgs/iter1.png).
 
 Mission accomplished! We have a bare minimal plugin loaded by Datavyu. It doesn't do anything useful yet but we are now past the initial hurdle of plugin development. The code for this chapter is tagged "minimal-plugin".
 
@@ -858,7 +858,7 @@ We should also update `setDataFeed` so that our custom component is using the mo
 
 ```
 
-Getting excited yet? You should be! If you launch Datavyu and load the plugin up, you can see that our data is being displayed on screen, [like this](http://dteoh.github.com/openshapa-plugin-dev-guide/imgs/plugin-dv.png). You can drag the needle around, hit play, etc. and watch the plugin in action.
+Getting excited yet? You should be! If you launch Datavyu and load the plugin up, you can see that our data is being displayed on screen, [like this](http://dteoh.github.com/datavyu-plugin-dev-guide/imgs/plugin-dv.png). You can drag the needle around, hit play, etc. and watch the plugin in action.
 
 Building a simple plugin like this quickly is fairly easy, especially when the data rate and complexity is extremely low. We have managed to get away from implementing an animation clock, something that will need to be built when dealing with more complex data like video. As long as we use the right data structures and algorithms, we could probably absorb the performance penalty of Datavyu constantly issuing a seek request in favor of a simpler design.
 
@@ -1141,7 +1141,7 @@ The code for adding and removing state listeners is in the code repository and i
 
 ## Custom header actions
 
-Plugins can define up to three action buttons for inclusion into the data viewer's [[track view header (circled in red)|http://dteoh.github.com/openshapa-plugin-dev-guide/imgs/trackheader.png]]. Each button is some implementation of Swing's `AbstractButton` (such as `JButton`) and is resized to be 16x16 pixels.
+Plugins can define up to three action buttons for inclusion into the data viewer's [[track view header (circled in red)|http://dteoh.github.com/datavyu-plugin-dev-guide/imgs/trackheader.png]]. Each button is some implementation of Swing's `AbstractButton` (such as `JButton`) and is resized to be 16x16 pixels.
 
 ### CustomActions interface
 
@@ -1188,7 +1188,7 @@ Finally, we need to return our `CustomActions` implementation in `HRDataViewer`:
     }
 ```
 
-If we run Datavyu (you may need to do a clean and build first) and load our heart rate plugin, we should see [[our custom action button|http://dteoh.github.com/openshapa-plugin-dev-guide/imgs/action-button.png]].
+If we run Datavyu (you may need to do a clean and build first) and load our heart rate plugin, we should see [[our custom action button|http://dteoh.github.com/datavyu-plugin-dev-guide/imgs/action-button.png]].
 
 Code for this chapter is tagged "plugin-actions".
 
@@ -1212,7 +1212,7 @@ Each cell is wrapped by the `Cell` interface. The `Cell` interface allows you to
 
 ## Custom track view
 
-You can provide a custom implementation of `org.openshapa.views.component.TrackPainter` to visualize data over time as a complement to the instantaneous visualization of the data viewer. Subclass `TrackPainter` and provide and implementation for `paintCustom`. For those familiar with developing custom Swing components, `paintCustom` behaves in the same manner as `paintComponent`.
+You can provide a custom implementation of `org.datavyu.views.component.TrackPainter` to visualize data over time as a complement to the instantaneous visualization of the data viewer. Subclass `TrackPainter` and provide and implementation for `paintCustom`. For those familiar with developing custom Swing components, `paintCustom` behaves in the same manner as `paintComponent`.
 
 The painting order of a track is as follows:
 
@@ -1222,7 +1222,7 @@ The painting order of a track is as follows:
 
 So in summary the carriage is at the bottom layer, your custom graphics are above the carriage, and the bookmarks are on top of everything else.
 
-To assist the placement of pixels at the correct x-coordinate location with respect to the timeline, you can query the `org.openshapa.models.component.ViewportState` interface. Here is how you can get an instance of the interface from a subclass of `TrackPainter`:
+To assist the placement of pixels at the correct x-coordinate location with respect to the timeline, you can query the `org.datavyu.models.component.ViewportState` interface. Here is how you can get an instance of the interface from a subclass of `TrackPainter`:
 
 ```java
     ViewportState viewport = mixerModel.getViewportModel().getViewport();

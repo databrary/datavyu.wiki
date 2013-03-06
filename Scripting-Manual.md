@@ -4,7 +4,7 @@ Scripting provides a way to programmatically access the data in Datavyu, both wi
 The Ruby scripting API provides many helper functions that will allow you to easily get started.
 Most importantly, we would like to develop a community of scripts from many different labs! A [script library](https://github.com/Datavyu/Datavyu-Example-Scripts) is available, where the community (as well as developers) will be able to send new scripts and helper functions that can extend the API. 
 
-Please post on the [Datavyu Support Page](http://support.openshapa.org) any questions you have regarding scripts, and we will do our best to help out. When posting there, be sure to include a script and an example file that we can run it on so we can help faster.
+Please post on the [Datavyu Support Page](http://support.datavyu.org) any questions you have regarding scripts, and we will do our best to help out. When posting there, be sure to include a script and an example file that we can run it on so we can help faster.
 
 Select the manual that you would like below to get started!
 

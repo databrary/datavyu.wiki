@@ -3,8 +3,8 @@
 This guide steps new developers and the curious through the process of obtaining and compiling the Datavyu source code.
 
 # Steps for the impatient
-	git clone https://github.com/Datavyu/openshapa.git
-	cd openshapa
+	git clone https://github.com/Datavyu/datavyu.git
+	cd datavyu
 	export MAVEN_OPTS="-Xmx256M"
 	mvn -Prelease,jar-package -Dmaven.test.skip=true assembly::assembly
 
@@ -29,31 +29,31 @@ In order for git to correctly populate Datavyu's version history of any changes 
 
 # Getting the source code
 
-We use git to track versioning changes of Datavyu; it is a distributed version control system so it’s a little different from CVS or SVN (this excelent guide maps concepts from SVN to Git). If you are new to Git, check out the documentation here and our git cheat sheet to get you going. But basically a single command is used to ‘checkout’ openshapa:
+We use git to track versioning changes of Datavyu; it is a distributed version control system so it’s a little different from CVS or SVN (this excelent guide maps concepts from SVN to Git). If you are new to Git, check out the documentation here and our git cheat sheet to get you going. But basically a single command is used to ‘checkout’ datavyu:
 
-	git clone https://github.com/Datavyu/openshapa.git
+	git clone https://github.com/Datavyu/datavyu.git
 
 
 # Importing Datavyu into NetBeans
 
-If you are using Netbeans 6.7 and above you can just open the openshapa directory as a project.
+If you are using Netbeans 6.7 and above you can just open the datavyu directory as a project.
 
 # Configuring NetBeans
 
 In order to correctly debug the video controller from within the netbeans project, you need tell NetBeans to set the security policy that ships with Datavyu, this can be achieved by altering your nbactions.xml file (this will be created in your Datavyu directory after you have imported the Datavyu project into NetBeans. You may need to launch the project from within NetBeans by pressing F6). The nbactions.xml file I use is listed below:
 
-	<?xml version="1.0" encoding="UTF-8"?> <actions> <action> <actionName>run</actionName> <goals> <goal>process-classes</goal> <goal>org.codehaus.mojo:exec-maven-plugin:1.1:exec</goal> </goals> <properties> <exec.args>-Djava.security.manager -Djava.security.policy=Datavyu.policy -classpath %classpath org.openshapa.Datavyu</exec.args> <exec.executable>java</exec.executable> </properties> </action> <action> <actionName>debug</actionName> <goals> <goal>process-classes</goal> <goal>org.codehaus.mojo:exec-maven-plugin:1.1:exec</goal> </goals> <properties> <exec.args>-Djava.security.manager -Djava.security.policy=Datavyu.policy -Xdebug -Djava.compiler=none -Xnoagent -Xrunjdwp:transport=dt_socket,server=n,address=${jpda.address} -classpath %classpath org.openshapa.Datavyu</exec.args> <jpda.listen>true</jpda.listen> <exec.executable>java</exec.executable> </properties> </action> <action> <actionName>run.single</actionName> <goals> <goal>process-classes</goal> <goal>org.codehaus.mojo:exec-maven-plugin:1.1:exec</goal> </goals> <properties> <exec.args>-Djava.security.manager -Djava.security.policy=Datavyu.policy -classpath %classpath ${packageClassName}</exec.args> <exec.executable>java</exec.executable> </properties> </action> <action> <actionName>debug.single</actionName> <goals> <goal>process-classes</goal> <goal>org.codehaus.mojo:exec-maven-plugin:1.1:exec</goal> </goals> <properties> <jpda.listen>true</jpda.listen> <exec.args>-Xdebug -Djava.compiler=none -Xnoagent -Xrunjdwp:transport=dt_socket,server=n,address=${jpda.address} -Djava.security.manager -Djava.security.policy=Datavyu.policy -classpath %classpath ${packageClassName}</exec.args> <jpda.stopclass>${packageClassName}</jpda.stopclass> <exec.executable>java</exec.executable> </properties> </action> <action> <actionName>test</actionName> <goals> <goal>test-compile</goal> <goal>surefire:test</goal> </goals> <properties> <test>${className}</test> <argLine>-Djava.security.manager -Djava.security.policy=Datavyu.policy</argLine> </properties> </action> <action> <actionName>test.single</actionName> <goals> <goal>test-compile</goal> <goal>surefire:test</goal> </goals> <properties> <argLine>-Djava.security.manager -Djava.security.policy=Datavyu.policy</argLine> <test>${className}</test> </properties> </action> </actions>
+	<?xml version="1.0" encoding="UTF-8"?> <actions> <action> <actionName>run</actionName> <goals> <goal>process-classes</goal> <goal>org.codehaus.mojo:exec-maven-plugin:1.1:exec</goal> </goals> <properties> <exec.args>-Djava.security.manager -Djava.security.policy=Datavyu.policy -classpath %classpath org.datavyu.Datavyu</exec.args> <exec.executable>java</exec.executable> </properties> </action> <action> <actionName>debug</actionName> <goals> <goal>process-classes</goal> <goal>org.codehaus.mojo:exec-maven-plugin:1.1:exec</goal> </goals> <properties> <exec.args>-Djava.security.manager -Djava.security.policy=Datavyu.policy -Xdebug -Djava.compiler=none -Xnoagent -Xrunjdwp:transport=dt_socket,server=n,address=${jpda.address} -classpath %classpath org.datavyu.Datavyu</exec.args> <jpda.listen>true</jpda.listen> <exec.executable>java</exec.executable> </properties> </action> <action> <actionName>run.single</actionName> <goals> <goal>process-classes</goal> <goal>org.codehaus.mojo:exec-maven-plugin:1.1:exec</goal> </goals> <properties> <exec.args>-Djava.security.manager -Djava.security.policy=Datavyu.policy -classpath %classpath ${packageClassName}</exec.args> <exec.executable>java</exec.executable> </properties> </action> <action> <actionName>debug.single</actionName> <goals> <goal>process-classes</goal> <goal>org.codehaus.mojo:exec-maven-plugin:1.1:exec</goal> </goals> <properties> <jpda.listen>true</jpda.listen> <exec.args>-Xdebug -Djava.compiler=none -Xnoagent -Xrunjdwp:transport=dt_socket,server=n,address=${jpda.address} -Djava.security.manager -Djava.security.policy=Datavyu.policy -classpath %classpath ${packageClassName}</exec.args> <jpda.stopclass>${packageClassName}</jpda.stopclass> <exec.executable>java</exec.executable> </properties> </action> <action> <actionName>test</actionName> <goals> <goal>test-compile</goal> <goal>surefire:test</goal> </goals> <properties> <test>${className}</test> <argLine>-Djava.security.manager -Djava.security.policy=Datavyu.policy</argLine> </properties> </action> <action> <actionName>test.single</actionName> <goals> <goal>test-compile</goal> <goal>surefire:test</goal> </goals> <properties> <argLine>-Djava.security.manager -Djava.security.policy=Datavyu.policy</argLine> <test>${className}</test> </properties> </action> </actions>
 
 # Compiling Datavyu
 
-The above step should create an openshapa directory move into this directory and use maven to invoke the build:
+The above step should create an datavyu directory move into this directory and use maven to invoke the build:
 
-	cd openshapa
+	cd datavyu
 	export MAVEN_OPTS="-Xmx256M"
 	mvn -Prelease,jar-package -Dmaven.test.skip=true assembly::assembly
 
 You should see maven go off and fish plugins and other dependencies required to build Datavyu. It will run unit tests and hopefully build a zip file at:
 
-	openshapa/target/site/download
+	datavyu/target/site/download
 
-The zip file is a packaged version of Datavyu that contains everything a user needs to get started with Datavyu. Simply unzip it and double click on the openshapa jar file.
+The zip file is a packaged version of Datavyu that contains everything a user needs to get started with Datavyu. Simply unzip it and double click on the datavyu jar file.

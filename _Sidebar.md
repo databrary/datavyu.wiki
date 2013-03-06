@@ -1,8 +1,8 @@
 * **User Guide**
-	* [OSX Installation](https://openshapa.org/support/questions/7/how-do-i-install-openshapa-on-osx-lion)
-	* [Windows Installation](https://openshapa.org/support/questions/2/how-do-i-install-openshapa-on-windows)
+	* [OSX Installation](https://datavyu.org/support/questions/7/how-do-i-install-datavyu-on-osx-lion)
+	* [Windows Installation](https://datavyu.org/support/questions/2/how-do-i-install-datavyu-on-windows)
 	* [[Scripting Manual]]
-	    * [Script Repository](https://openshapa.org/support/tags/script-lib/)
+	    * [Script Repository](https://datavyu.org/support/tags/script-lib/)
     	* [[Ruby Scripting Manual]]
 	    * [[R Scripting Manual]]
 * **Contributor Guide**

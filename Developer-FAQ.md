@@ -15,7 +15,7 @@ This is a listing of gotchas for Datavyu developers:
 			<goal>org.codehaus.mojo:exec-maven-plugin:1.1:exec</goal>
 		</goals>
 		<properties>
-			<exec.args>-Djava.security.policy=Datavyu.policy -agentpath:/Applications/NetBeans/NetBeans\ 6.7\ M3.app/Contents/Resources/NetBeans/profiler3/lib/deployed/jdk15/mac/libprofilerinterface.jnilib=/Applications/NetBeans/NetBeans\ 6.7\ M3.app/Contents/Resources/NetBeans/profiler3/lib,5140,10 -classpath %classpath au.com.nicta.openshapa.Datavyu</exec.args>
+			<exec.args>-Djava.security.policy=Datavyu.policy -agentpath:/Applications/NetBeans/NetBeans\ 6.7\ M3.app/Contents/Resources/NetBeans/profiler3/lib/deployed/jdk15/mac/libprofilerinterface.jnilib=/Applications/NetBeans/NetBeans\ 6.7\ M3.app/Contents/Resources/NetBeans/profiler3/lib,5140,10 -classpath %classpath au.com.nicta.datavyu.Datavyu</exec.args>
 			<profiler.action>profile</profiler.action>
 			<exec.executable>${profiler.java}</exec.executable>
 		</properties>

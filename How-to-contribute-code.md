@@ -1,5 +1,5 @@
 # Steps for the impatient
-* Assumes that you configured your [development environment](https://github.com/Datavyu/openshapa/wiki/Compiling-Datavyu).
+* Assumes that you configured your [development environment](https://github.com/Datavyu/datavyu/wiki/Compiling-Datavyu).
 * [Fork](http://help.github.com/fork-a-repo/) the project on github
 * Fix things, create awesome enhancements.
 * Use github to send a [pull request](http://help.github.com/send-pull-requests/) to have your changes included in the main Datavyu code base.
