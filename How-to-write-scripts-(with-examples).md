@@ -8,9 +8,9 @@ Scripts are just plain text files with a .rb file extension. Any text editor wil
     * [Notepad++](http://notepad-plus-plus.org/) (free and open-source)
     * [Notepad2](http://www.flos-freeware.ch/notepad2.html) (free and open-source)
 * Mac OSX
+    * [TextMate 2](https://api.textmate.org/downloads/beta) (free and open-source)
     * [gedit](http://projects.gnome.org/gedit/) (free and open-source)
     * [TextWrangler](http://www.barebones.com/products/TextWrangler/) (free)
-    * [TextMate](http://macromates.com/) (paid)
 * Linux
     * [gedit](http://projects.gnome.org/gedit/) (free and open-source)
     * [kate](http://kate-editor.org/) (free and open-source)
