@@ -1,6 +1,6 @@
 * **User Guide**
-	* [OSX Installation](https://datavyu.org/support/questions/7/how-do-i-install-datavyu-on-osx-lion)
-	* [Windows Installation](https://datavyu.org/support/questions/2/how-do-i-install-datavyu-on-windows)
+	* [[OSX Install Guide]]
+	* [[Windows Install Guide]]
 	* [[Scripting Manual]]
 	    * [Script Repository](https://github.com/databrary/Datavyu-Example-Scripts)
     	* [[Ruby Scripting Manual]]
