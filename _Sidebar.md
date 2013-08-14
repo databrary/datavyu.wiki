@@ -1,6 +1,7 @@
 * **User Guide**
 	* [[OSX Install Guide]]
 	* [[Windows Install Guide]]
+        * [[User Manual]]
 	* [[Scripting Manual]]
 	    * [Script Repository](https://github.com/databrary/Datavyu-Example-Scripts)
     	* [[Ruby Scripting Manual]]
