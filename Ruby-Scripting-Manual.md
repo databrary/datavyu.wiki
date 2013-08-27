@@ -14,6 +14,8 @@ The database is broken into three different conceptual pieces: Variables, Cells,
 
 * ### [Script Repository](https://github.com/Datavyu/Datavyu-Example-Scripts)
 
+* ### [Script API (for reference)](https://github.com/databrary/datavyu/blob/master/src/main/resources/Datavyu_API.rb)
+
 * ### Classes (What stores the database in Ruby)
     * [[RVariable]] (Ruby representation of Datavyu Variables)
         * [[change_arg_name]] _Change the name of the argument in the variable_
@@ -36,6 +38,6 @@ The database is broken into three different conceptual pieces: Variables, Cells,
     * [[transferVariable]] _Transfer a column from one database to another_
     * [[checkReliability]] _Shortcut method to check reliability on a column_
     * [[checkValidCodes]] _Shortcut method for checking for typos within codes_
-    * [[getColumnList]] _Get a list of the names of all of the columns in the database_
+    * [[getVariableList]] _Get a list of the names of all of the columns in the database_
 
 ***
