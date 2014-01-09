@@ -3,7 +3,7 @@
 This guide steps new developers and the curious through the process of obtaining and compiling the Datavyu source code.
 
 # Steps for the impatient
-	git clone https://github.com/Datavyu/datavyu.git
+	git clone https://github.com/databrary/datavyu.git
 	cd datavyu
 	export MAVEN_OPTS="-Xmx256M"
 	mvn -Prelease,jar-package -Dmaven.test.skip=true assembly::assembly
