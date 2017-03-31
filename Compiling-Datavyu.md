@@ -3,46 +3,40 @@
 This guide steps new developers and the curious through the process of obtaining and compiling the Datavyu source code.
 
 # Steps for the impatient
+## To run datavyu:
 	git clone https://github.com/databrary/datavyu.git
 	cd datavyu
 	export MAVEN_OPTS="-Xmx256M"
-	mvn -Prelease,jar-package -Dmaven.test.skip=true assembly::assembly
+	mvn -Prelease,jar-package -Dmaven.test.skip=true jfx:run
+
+## To build the native packages
+	mvn -Prelease,jar-package -Dmaven.test.skip=true jfx:native
 
 # Requirements
 
 To get started you will need to download and install a few development tools. Datavyu is primarily written in Java, and the scripting engine is powered by Ruby (via JRuby). The list of toys you will need to download:
 
-* [Netbeans](http://www.netbeans.org/) (or anything that has Java SDK 1.6 or greater).
+* [IntelliJ IDEA](https://www.jetbrains.com/idea/download/) or your IDE of choice. IntelliJ project file is included.
+* JDK 1.8 (32-bit for Windows, 64-bit for OSX)
 * [Maven](http://maven.apache.org/)
 * [Git](http://git-scm.com/)
  
-## Snow Leopard
+# IntelliJ Project
 
-When installing Xcode, you will need to select the "UNIX Development Support" option during the install process. However, if the option is greyed out and not available (as in the example below) it may mean that the version of Xcode you are trying to install is out of date and not supported on Snow Leopard. Download the latest version of Xcode Tools from the Apple website and try again - it should then be available for installation.
+You should be able to just open the IntelliJ IDEA project included with the source code. However, if that does not work, import the folder as a new project, and create a new Maven Run/Debug configuration with the command line parameters "-Dmaven.test.skip=true jfx:run". This will allow you to run Datavyu from the IDE.
 
 ## Configure git
 
 In order for git to correctly populate Datavyu's version history of any changes that you contribute, the following configuration commands need to be issued:
 
     git config --global user.name "your name"
-	git config --global user.email your_email@address.com
+    git config --global user.email your_email@address.com
 
 # Getting the source code
 
-We use git to track versioning changes of Datavyu; it is a distributed version control system so it’s a little different from CVS or SVN (this excelent guide maps concepts from SVN to Git). If you are new to Git, check out the documentation here and our git cheat sheet to get you going. But basically a single command is used to ‘checkout’ datavyu:
+We use git to track versioning changes of Datavyu; it is a distributed version control system so it’s a little different from CVS or SVN (this excellent guide maps concepts from SVN to Git). If you are new to Git, check out the documentation here and our git cheat sheet to get you going. But basically a single command is used to ‘checkout’ datavyu:
 
 	git clone https://github.com/Datavyu/datavyu.git
-
-
-# Importing Datavyu into NetBeans
-
-If you are using Netbeans 6.7 and above you can just open the datavyu directory as a project.
-
-# Configuring NetBeans
-
-In order to correctly debug the video controller from within the netbeans project, you need tell NetBeans to set the security policy that ships with Datavyu, this can be achieved by altering your nbactions.xml file (this will be created in your Datavyu directory after you have imported the Datavyu project into NetBeans. You may need to launch the project from within NetBeans by pressing F6). The nbactions.xml file I use is listed below:
-
-	<?xml version="1.0" encoding="UTF-8"?> <actions> <action> <actionName>run</actionName> <goals> <goal>process-classes</goal> <goal>org.codehaus.mojo:exec-maven-plugin:1.1:exec</goal> </goals> <properties> <exec.args>-Djava.security.manager -Djava.security.policy=Datavyu.policy -classpath %classpath org.datavyu.Datavyu</exec.args> <exec.executable>java</exec.executable> </properties> </action> <action> <actionName>debug</actionName> <goals> <goal>process-classes</goal> <goal>org.codehaus.mojo:exec-maven-plugin:1.1:exec</goal> </goals> <properties> <exec.args>-Djava.security.manager -Djava.security.policy=Datavyu.policy -Xdebug -Djava.compiler=none -Xnoagent -Xrunjdwp:transport=dt_socket,server=n,address=${jpda.address} -classpath %classpath org.datavyu.Datavyu</exec.args> <jpda.listen>true</jpda.listen> <exec.executable>java</exec.executable> </properties> </action> <action> <actionName>run.single</actionName> <goals> <goal>process-classes</goal> <goal>org.codehaus.mojo:exec-maven-plugin:1.1:exec</goal> </goals> <properties> <exec.args>-Djava.security.manager -Djava.security.policy=Datavyu.policy -classpath %classpath ${packageClassName}</exec.args> <exec.executable>java</exec.executable> </properties> </action> <action> <actionName>debug.single</actionName> <goals> <goal>process-classes</goal> <goal>org.codehaus.mojo:exec-maven-plugin:1.1:exec</goal> </goals> <properties> <jpda.listen>true</jpda.listen> <exec.args>-Xdebug -Djava.compiler=none -Xnoagent -Xrunjdwp:transport=dt_socket,server=n,address=${jpda.address} -Djava.security.manager -Djava.security.policy=Datavyu.policy -classpath %classpath ${packageClassName}</exec.args> <jpda.stopclass>${packageClassName}</jpda.stopclass> <exec.executable>java</exec.executable> </properties> </action> <action> <actionName>test</actionName> <goals> <goal>test-compile</goal> <goal>surefire:test</goal> </goals> <properties> <test>${className}</test> <argLine>-Djava.security.manager -Djava.security.policy=Datavyu.policy</argLine> </properties> </action> <action> <actionName>test.single</actionName> <goals> <goal>test-compile</goal> <goal>surefire:test</goal> </goals> <properties> <argLine>-Djava.security.manager -Djava.security.policy=Datavyu.policy</argLine> <test>${className}</test> </properties> </action> </actions>
 
 # Compiling Datavyu
 
@@ -50,10 +44,6 @@ The above step should create an datavyu directory move into this directory and u
 
 	cd datavyu
 	export MAVEN_OPTS="-Xmx256M"
-	mvn -Prelease,jar-package -Dmaven.test.skip=true assembly::assembly
+	mvn -Prelease,jar-package -Dmaven.test.skip=true jfx:native
 
-You should see maven go off and fish plugins and other dependencies required to build Datavyu. It will run unit tests and hopefully build a zip file at:
-
-	datavyu/target/site/download
-
-The zip file is a packaged version of Datavyu that contains everything a user needs to get started with Datavyu. Simply unzip it and double click on the datavyu jar file.
+The native files will be located in the target/jfx folder.
