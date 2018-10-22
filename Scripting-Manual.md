@@ -14,4 +14,4 @@ Select the manual that you would like below to get started!
 
 ## [[R Scripting Manual]]
 
-## [Script Repository](https://github.com/Datavyu/Datavyu-Example-Scripts)
+## [Script Repository](https://github.com/databrary/Datavyu-Example-Scripts)
