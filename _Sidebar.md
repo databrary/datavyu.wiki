@@ -12,3 +12,5 @@
 	* [[Developer FAQ]]
 	* [[Git Cheatsheet]]
 	* [[Release Checklist]]
+* **Resources**
+
