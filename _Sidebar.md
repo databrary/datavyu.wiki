@@ -13,5 +13,5 @@
 	* [[Git Cheatsheet]]
 	* [[Release Checklist]]
 * **Resources**
-        * [[Coding Examples]]
+	* [[Coding examples]]
 
